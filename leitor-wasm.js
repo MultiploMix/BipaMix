@@ -44,7 +44,7 @@
    this.detector=new global.BarcodeDetectionAPI.BarcodeDetector({formats:this._formats()});
    const begin=performance.now();
    try{
-    this.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});
+    this.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:constraints.videoConstraints||{facingMode:{ideal:'environment'}}});
     if(this.stopped){this.stream.getTracks().forEach(t=>t.stop());throw Error('Leitura interrompida');}
     const target=document.getElementById(this.targetId);
     if(!target)throw Error('Area de camera nao encontrada');
@@ -83,7 +83,7 @@
     const side=Math.min(vw*.98,vh*.98);
     x=(vw-side)/2;y=(vh-side)/2;w=h=side;
    }else{
-    w=vw*.98;h=vh*.84;x=(vw-w)/2;y=(vh-h)/2;
+    w=vw*.84;h=vh*.66;x=(vw-w)/2;y=(vh-h)/2;
    }
    this.frameCount++;
    const age=performance.now()-(this.captureStartedAt||performance.now());
@@ -91,7 +91,7 @@
    // aumenta a proporção de quadros detalhados para códigos pequenos.
    const detail=this.mode==='list'||this.mode==='order'||
     (age>1500?this.frameCount%2===0:this.frameCount%4===0);
-   const longest=this.mode==='list'?1500:this.mode==='order'?1250:detail?1150:880;
+   const longest=detail?1920:960;
    const canvas=detail?this.detailCanvas:this.canvas;
    const ctx=detail?this.detailCtx:this.ctx;
    const scale=Math.min(1,longest/Math.max(w,h));
@@ -117,7 +117,16 @@
     this.stats.tentativas++;
     this.stats.tempoLeituraMs=Math.round(performance.now()-started);
     global.__bipadorV34Leitor={...this.stats};
-    const code=(found||[]).find(item=>typeof item.rawValue==='string'&&item.rawValue.trim());
+    let code=null, nearest=Infinity;
+    for(const item of found||[]){
+     if(typeof item.rawValue!=='string'||!item.rawValue.trim())continue;
+     const box=item.boundingBox;
+     const dx=box?(box.x+box.width/2)/frame.width-.5:0;
+     const dy=box?(box.y+box.height/2)/frame.height-.5:0;
+     const distance=dx*dx+dy*dy;
+     if(distance<nearest){nearest=distance;code=item;}
+    }
+    if(!code)this.onError?.();
     if(code){
      this.paused=true; // Impede leitura duplicada antes de fechar ou pausar a camera.
      this.firstResult=true;
