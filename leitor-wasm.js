@@ -77,13 +77,17 @@
    const v=this.video;
    if(!v||v.readyState<2||!v.videoWidth||!v.videoHeight)return null;
    const vw=v.videoWidth,vh=v.videoHeight;
-   let x=0,y=0,w=vw,h=vh;
+   // A prévia usa object-fit:cover. Descarte as faixas do sensor que estão fora da tela.
+   const previewW=v.clientWidth||vw,previewH=v.clientHeight||vh;
+   const fill=Math.max(previewW/vw,previewH/vh);
+   const shownW=previewW/fill,shownH=previewH/fill;
+   let x=0,y=0,w=shownW,h=shownH;
    if(this.mode==='order'||this.mode==='list'){
     // QR Master conserva a qualidade anterior; nunca reduzir detalhes.
-    const side=Math.min(vw*.98,vh*.98);
+    const side=Math.min(shownW*.98,shownH*.98);
     x=(vw-side)/2;y=(vh-side)/2;w=h=side;
    }else{
-    w=vw*.84;h=vh*.66;x=(vw-w)/2;y=(vh-h)/2;
+    w=shownW*.84;h=shownH*.66;x=(vw-w)/2;y=(vh-h)/2;
    }
    this.frameCount++;
    const age=performance.now()-(this.captureStartedAt||performance.now());
@@ -107,10 +111,10 @@
    if(this.stopped||this.paused)return;
    // iOS pode manter a aba sem primeiro plano: evita gastar bateria.
    if(document.hidden){this._next(180);return;}
-   const frame=this._drawFrame();
-   if(!frame){this._next(70);return;}
    const started=performance.now();
    try{
+    const frame=this._drawFrame();
+    if(!frame){this._next(70);return;}
     const found=await this.detector.detect(frame);
     if(this.stopped||this.paused)return;
     this.failures=0;
@@ -120,13 +124,14 @@
     let code=null, nearest=Infinity;
     for(const item of found||[]){
      if(typeof item.rawValue!=='string'||!item.rawValue.trim())continue;
+     if(this.acceptsValue&&!this.acceptsValue(item.rawValue))continue;
      const box=item.boundingBox;
      const dx=box?(box.x+box.width/2)/frame.width-.5:0;
      const dy=box?(box.y+box.height/2)/frame.height-.5:0;
      const distance=dx*dx+dy*dy;
      if(distance<nearest){nearest=distance;code=item;}
     }
-    if(!code)this.onError?.();
+    if(!found?.length)this.onError?.();
     if(code){
      this.paused=true; // Impede leitura duplicada antes de fechar ou pausar a camera.
      this.firstResult=true;
