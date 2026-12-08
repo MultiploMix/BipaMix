@@ -1,4 +1,4 @@
-const CACHE='bipador-universal-v123-20261208-direta-01';
+const CACHE='bipador-universal-v124-20261208-camera-nativa-01';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./logo-multiplo-mix.png','./leitor-wasm.js','./barcode-detector-3.2.2.js','./zxing_reader.wasm','./html5-qrcode-2.3.8.min.js','./firebase-config.js','./catalog-cloud.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^bipador-universal-v\d+/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
