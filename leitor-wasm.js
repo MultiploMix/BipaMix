@@ -21,8 +21,7 @@
    // Segundo canvas mantém o detalhe para QR denso sem realocar a cada tentativa.
    this.detailCanvas=document.createElement('canvas');
    this.detailCtx=this.detailCanvas.getContext('2d',{willReadFrequently:true});
-   this.frameCount=0;
-   this.lastFrameAt=0;
+   this.misses=0;
    this.failures=0;
    this.firstResult=false;
    this.onRuntimeError=null;
@@ -89,12 +88,8 @@
    }else{
     w=shownW*.84;h=shownH*.66;x=(vw-w)/2;y=(vh-h)/2;
    }
-   this.frameCount++;
-   const age=performance.now()-(this.captureStartedAt||performance.now());
-   // EAN/QR de produto: tentativas leves alternadas com detalhe; após 1,5s
-   // aumenta a proporção de quadros detalhados para códigos pequenos.
-   const detail=this.mode==='list'||this.mode==='order'||
-    (age>1500?this.frameCount%2===0:this.frameCount%4===0);
+   // Depois de dois quadros sem leitura, preserve o detalhe do sensor na mira.
+   const detail=this.mode==='list'||this.mode==='order'||this.misses>=2;
    const longest=detail?1920:960;
    const canvas=detail?this.detailCanvas:this.canvas;
    const ctx=detail?this.detailCtx:this.ctx;
@@ -107,6 +102,29 @@
    this.stats.resolucao=(detail?'detalhe':'rapida')+' '+cw+'x'+ch;
    return canvas;
   }
+  _increaseContrast(){
+   const canvas=this.detailCanvas,ctx=this.detailCtx;
+   const frame=ctx.getImageData(0,0,canvas.width,canvas.height),pixels=frame.data;
+   const bins=new Uint32Array(256);
+   let samples=0;
+   for(let i=0;i<pixels.length;i+=16){
+    const gray=(pixels[i]*77+pixels[i+1]*150+pixels[i+2]*29)>>8;
+    bins[gray]++;samples++;
+   }
+   const tail=Math.max(1,Math.floor(samples*.02));
+   let low=0,high=255,below=0,above=0;
+   while(low<255&&(below+=bins[low])<tail)low++;
+   while(high>0&&(above+=bins[high])<tail)high--;
+   const range=high-low;
+   if(range<12||range>=210)return false;
+   const contrast=Math.min(5,255/range);
+   for(let i=0;i<pixels.length;i+=4){
+    const gray=(pixels[i]*77+pixels[i+1]*150+pixels[i+2]*29)>>8;
+    pixels[i]=pixels[i+1]=pixels[i+2]=128+(gray-(low+high)/2)*contrast;
+   }
+   ctx.putImageData(frame,0,0);
+   return true;
+  }
   async _tick(){
    if(this.stopped||this.paused)return;
    // iOS pode manter a aba sem primeiro plano: evita gastar bateria.
@@ -115,8 +133,13 @@
    try{
     const frame=this._drawFrame();
     if(!frame){this._next(70);return;}
-    const found=await this.detector.detect(frame);
+    let found=await this.detector.detect(frame);
     if(this.stopped||this.paused)return;
+    // Reprocesse um recorte por vez, sem aplicar contraste a todo quadro.
+    if(!found.length&&frame===this.detailCanvas&&this.misses>=4&&this.misses%3===1&&this._increaseContrast()){
+     found=await this.detector.detect(frame);
+     if(this.stopped||this.paused)return;
+    }
     this.failures=0;
     this.stats.tentativas++;
     this.stats.tempoLeituraMs=Math.round(performance.now()-started);
@@ -131,8 +154,10 @@
      const distance=dx*dx+dy*dy;
      if(distance<nearest){nearest=distance;code=item;}
     }
-    if(!found?.length)this.onError?.();
+    if(!code)this.misses++;
+    if(!found.length)this.onError?.();
     if(code){
+     this.misses=0;
      this.paused=true; // Impede leitura duplicada antes de fechar ou pausar a camera.
      this.firstResult=true;
      this.stats.tempoAteLeituraMs=Math.round(performance.now()-this.captureStartedAt);

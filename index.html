@@ -278,7 +278,7 @@ button.finish-quick{background:#243148!important;color:#fff!important;border-rad
 #v68LabelCue strong{font-size:clamp(20px,5vw,26px);font-weight:900;letter-spacing:.01em}
 #v68LabelCue small{font-size:clamp(15px,4vw,19px);font-weight:750;letter-spacing:.015em}
 @media(prefers-reduced-motion:reduce){#v68LabelCue{transition:none}}
-#eanSizeConfirmPanel,#eanConfirm,#sharedEANCheckPanel,#sharedEANConfirm{display:none!important}#eanChoices .ean-choice,#sharedEANChoices .ean-choice{min-height:64px;cursor:pointer;touch-action:manipulation}</style><style>#cameraPanel #discardCamera{display:none}body.scanning-product:has(#discardQuick:not(.hidden)) #cameraPanel #discardCamera{display:block}</style></head><body><div id="scanVisual" class="hidden" role="status" aria-live="assertive"><div class="result"><div class="symbol" id="scanSymbol"></div><div class="status" id="scanStatus"></div><div class="detail" id="scanDetail"></div></div></div><header><div class="brand-head"><img src="logo-multiplo-mix.png" alt="Logo Múltiplo Mix Importados"><div>Bipador Universal<small>Conferência de pedidos</small><span class="app-version">V120 · CONFERÊNCIA POR EAN E SKU</span></div></div></header><main><section class="card" id="identification"><h2>Iniciar conferência</h2><p class="form-sub">Preencha seus dados para começar.</p><form id="identForm"><label class="form-label" for="operatorName">Nome</label><input autocomplete="name" id="operatorName" maxlength="100" placeholder="Nome do funcionário" required=""/><label class="form-label">Data e hora automáticas</label><div aria-live="polite" class="notice date-readonly" id="automaticDateTime"></div><label class="form-label" for="accountName">Conta</label><input id="accountName" list="accounts" maxlength="100" placeholder="Selecione ou digite a conta" required=""/><datalist id="accounts"></datalist><label class="form-label" for="listName">Lista</label><input id="listName" maxlength="120" placeholder="Identificação da lista" required=""/><button type="submit">Iniciar conferência →</button></form><button class="secondary" id="openCatalogBefore" type="button">⚙ Gerenciar EANs (responsável)</button></section><div class="hidden" id="workspace"><div aria-live="polite" class="quick-status small-status" id="quickStatus" role="status"></div><section class="card operator-card" id="operatorCard">
+#eanSizeConfirmPanel,#eanConfirm,#sharedEANCheckPanel,#sharedEANConfirm{display:none!important}#eanChoices .ean-choice,#sharedEANChoices .ean-choice{min-height:64px;cursor:pointer;touch-action:manipulation}</style><style>#cameraPanel #discardCamera{display:none}body.scanning-product:has(#discardQuick:not(.hidden)) #cameraPanel #discardCamera{display:block}</style></head><body><div id="scanVisual" class="hidden" role="status" aria-live="assertive"><div class="result"><div class="symbol" id="scanSymbol"></div><div class="status" id="scanStatus"></div><div class="detail" id="scanDetail"></div></div></div><header><div class="brand-head"><img src="logo-multiplo-mix.png" alt="Logo Múltiplo Mix Importados"><div>Bipador Universal<small>Conferência de pedidos</small><span class="app-version">V123 · CONFERÊNCIA POR EAN E SKU</span></div></div></header><main><section class="card" id="identification"><h2>Iniciar conferência</h2><p class="form-sub">Preencha seus dados para começar.</p><form id="identForm"><label class="form-label" for="operatorName">Nome</label><input autocomplete="name" id="operatorName" maxlength="100" placeholder="Nome do funcionário" required=""/><label class="form-label">Data e hora automáticas</label><div aria-live="polite" class="notice date-readonly" id="automaticDateTime"></div><label class="form-label" for="accountName">Conta</label><input id="accountName" list="accounts" maxlength="100" placeholder="Selecione ou digite a conta" required=""/><datalist id="accounts"></datalist><label class="form-label" for="listName">Lista</label><input id="listName" maxlength="120" placeholder="Identificação da lista" required=""/><button type="submit">Iniciar conferência →</button></form><button class="secondary" id="openCatalogBefore" type="button">⚙ Gerenciar EANs (responsável)</button></section><div class="hidden" id="workspace"><div aria-live="polite" class="quick-status small-status" id="quickStatus" role="status"></div><section class="card operator-card" id="operatorCard">
 <div class="operator-topbar"><div class="operator-kicker"><span class="live-dot"></span><span id="miniSession">Conferência em andamento</span></div><button id="discardQuick" class="discard-quick hidden" type="button" aria-label="Descartar pedido atual">✕ Descartar pedido</button></div>
 <h2 class="stage-title" id="stageTitle">Leia a etiqueta do pedido</h2>
 <p class="stage-help" id="stageHelp">Aponte a câmera para o QR Code da etiqueta.</p>
@@ -428,7 +428,7 @@ button.finish-quick{background:#243148!important;color:#fff!important;border-rad
     <p class="catalog-note">Se o modelo real não for o pedido, o Bipador bloqueia a conferência. Nunca escolha o modelo do pedido sem conferir a peça na mão.</p>
   </div>
 </section>
-<div id="finalDialog" class="dialog-back hidden" role="dialog" aria-modal="true"><div class="dialog-card"><h2>Finalizar conferência?</h2><p id="finalSummary"></p><button id="saveShare">📲 Salvar e compartilhar no WhatsApp</button><button id="saveOnly" class="secondary">💾 Salvar relatório no celular</button><button id="cancelFinal" class="secondary">Voltar para conferência</button></div></div><!-- ZXing WASM experimental; o leitor V33 permanece como alternativa de seguranca. --><script async src="https://cdn.jsdelivr.net/npm/barcode-detector@3.2.2/dist/iife/ponyfill.min.js"></script><script src="./leitor-wasm.js"></script><script src="./html5-qrcode-2.3.8.min.js"></script><script src="./firebase-config.js"></script><script type="module" src="./catalog-cloud.js"></script><script>
+<div id="finalDialog" class="dialog-back hidden" role="dialog" aria-modal="true"><div class="dialog-card"><h2>Finalizar conferência?</h2><p id="finalSummary"></p><button id="saveShare">📲 Salvar e compartilhar no WhatsApp</button><button id="saveOnly" class="secondary">💾 Salvar relatório no celular</button><button id="cancelFinal" class="secondary">Voltar para conferência</button></div></div><!-- ZXing WASM experimental; o leitor V33 permanece como alternativa de seguranca. --><script src="./barcode-detector-3.2.2.js"></script><script src="./leitor-wasm.js"></script><script src="./html5-qrcode-2.3.8.min.js"></script><script src="./firebase-config.js"></script><script type="module" src="./catalog-cloud.js"></script><script>
 const $=id=>document.getElementById(id);let order=null,scanning=null,busy=false;let masterParts=null;const STORE='shopee_history_v46_catalogo_compartilhado_teste';const LIST_STORE='shopee_active_list_v46_catalogo_compartilhado_teste';let listRecords=[],scanEvents=[],expectedOrders=[],errorCount=0,outsideCount=0;const SESSION_STORE='shopee_session_v46_catalogo_compartilhado_teste';let session=null;const norm=s=>String(s||'').normalize('NFC').trim().replace(/\\n/g,' ').replace(/\s+/g,' ').toUpperCase();const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // V39: kits identificados PELO CAMPO SKU da etiqueta, sem catálogo de kits.
 // Suporta +, /, " E " e & para componentes SKU distintos.
@@ -512,6 +512,10 @@ function tape211Bundle(value){
 // V91: atributos de roupa em ordem variável; descrição só sai se repetir cor/tamanho.
 function fashionStockV91(value){
  const text=norm(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'');
+ // Referências abreviadas do vestido branco, sempre com tamanho explícito.
+ const white=text.match(/^V-?0{2,3}2-?BRANC[OA]?-?(PP|GG|P|M|G)$/)||
+  text.match(/^V-?0{2,3}2-?(PP|GG|P|M|G)-?BRANC[OA]?$/);
+ if(white)return {key:'V002-BRANCO-'+white[1],model:'V002',color:'BRANCO',size:white[1]};
  const m=text.match(/^(VT001|V002|R003)-(.+)$/);if(!m)return null;
  const pieces=m[2].split(/-(?:1UN|1-UN|1-UNID)-/);
  if(pieces.length>2)return {invalid:true};
@@ -520,6 +524,7 @@ function fashionStockV91(value){
  const first=/^(PP|GG|P|M|G)-/.test(base),size=first?s[1]:s[2];
  const colorKey=c=>{
   const abbreviations={'AZ-MARINHO':'AZUL-MARINHO','AZ-CEU':'AZUL-CEU','VD-MILITAR':'VERDE-MILITAR','VD-AGUA':'VERDE-AGUA','RS-BEBE':'ROSA-BEBE','VERM-PIMENTA':'VERMELHO-PIMENTA'};
+  if(m[1]==='V002'&&c==='BRANC')return 'BRANCO';
   if(m[1]==='V002' && c==='AZUL-CELESTE')return 'AZUL-CEU';
   if(['R003','V002'].includes(m[1]) && c==='AMARELO')return 'AMARELO-MANTEIGA';
   const color=v75NormalizeColorWords(abbreviations[c]||c);
@@ -1586,9 +1591,15 @@ function labelPackV118(sku,variation){
   '1417-A-BICO|':'WJ-1417-A',
   '1417-B-CORTE|':'WJ-1417-B',
   'A5114-MAMAS-PT|':'A5114-PRETO',
+  '1-TOUCA-MAMAS-ROSA-1-TOUCA-MAMAS-AZUL|1-TOUCA-MAMAS-ROSA-1-TOUCA-MAMAS-AZUL':'A5114-ROSA + A5114-AZUL',
+  'A5114-KITRA|KIT-MAMAS-1-ROSA-1-AZUL':'A5114-ROSA + A5114-AZUL',
   'AY-0235-PT|':'AY-0235-PRETO',
   'AY-0235-RX|':'AY-0235-VIOLETA',
   '01946-PTAZ|':'01946-PRETO-AZUL',
+  '01951-RSP|MOCUILA-ELEFANTINHO-ROSA-PINK':'01951-ROSA-PINK',
+  'WJ-1766|':'WJ-1766',
+  'WJ-2670-TOUCA-DE-NATACAO-ADULTO-ROXO-AZULADO|1-UNID-TOUCA-DE-NATACAO-ADULTO-ROXO-AZULADO':'WJ-2670-AZUL-ADULTO',
+  'MC40876-MC12467|OCULOS-BOIA-ROSA-1-KIT':'MC-40876-ROSA + MC-12467-ROSA',
   'AB-634-1-PAR|1-PAR-MEIA-DE-SILICONE-HIDRATANTE':'AB-634',
   'NS-4474|CASE-TRANSPARENTE-PRETA':'NA-4474-PRETO',
   'NS-4974|PADRAO':'NS-4974',
@@ -1600,6 +1611,24 @@ function labelPackV118(sku,variation){
  };
  const single=exact[model+'|'+option];
  if(single)return {stockSku:single,unitsPerSet:1};
+ const goggles=model.match(/^5635-(AZ|RS|AML|VD|PT|ALT)-([12])$/);
+ if(goggles){
+  const color={AZ:'AZUL-ESCURO',RS:'ROSA',AML:'AMARELO',VD:'VERDE',PT:'PRETO',ALT:'COR-ALEATORIA'}[goggles[1]];
+  const units=Number(goggles[2]);
+  if(option!=='OCULOS-NATACAO-'+color+'-'+units+'-OCULOS')
+   throw Error('Óculos 5635: cor ou quantidade do SKU diverge da etiqueta.');
+  return {stockSku:goggles[1]==='ALT'?'5635':'5635-'+color,unitsPerSet:units,anyColor:goggles[1]==='ALT'};
+ }
+ if(['MC40876','MC-40876'].includes(model)){
+  const fixed=option.match(/^OCULOS-NATACAO-(AZUL-ESCURO|ROSA|VERDE|AMARELO|PRETO)-01-UNIDADE$/);
+  if(fixed)return {stockSku:'MC-40876-'+fixed[1],unitsPerSet:1};
+ }
+ if(['MC40876','MC-40876'].includes(model)&&option==='OCULOS-NATACAO-COR-ALEATORIA-01-UNIDADE')
+  return {stockSku:'MC-40876',unitsPerSet:1,anyColor:true};
+ if(model==='AB8055-ALE'&&option==='KIT-C-3-COR-ALEATORIA')
+  return {stockSku:'A8055',unitsPerSet:3,anyColor:true};
+ if(model==='AB8055'&&option==='KIT-C-12-COR-ALEATORIA')
+  return {stockSku:'A8055',unitsPerSet:12,anyColor:true};
  if(model==='WJ-503-KIT-10-FACAS-PRETAS'&&!option)
   return {stockSku:'INT-WJ503-PRETO-UN',unitsPerSet:10};
  return null;
@@ -1721,7 +1750,7 @@ function confirmedPackV100(sku, variation) {
  const model = v73Key(sku);
  const option = v73Key(variation);
  if (model === 'KIT-ADULTO' && option === 'PADRAO')
-  return {stockSku:'TOUCA-INVERNO-ADULTO + A5070', unitsPerSet:1};
+  return {stockSku:'A5110 + A5070', unitsPerSet:1};
  if (['MC40876','MC-40876'].includes(model) && option === 'PADRAO')
   return {stockSku:'MC-40876', unitsPerSet:1, anyColor:true};
  for (const [color, short] of [['AZUL','AZ'],['PRETO','PT']]) {
@@ -2143,7 +2172,9 @@ function check(raw,method='qr',observedSku=''){
  // Pedido de cor aleatória: o QR do produto precisa identificar uma cor
  // física. Se faltar o tamanho no QR, será confirmado visualmente.
  if(method==='qr'){
-  const exactFixed95=order.items.filter(i=>!i.randomColor&&i.read<i.qtd&&equivalentSku(i.sku,sku));
+  const mamasPinkQR=skuKey(sku)==='A5114-MINI-ROSA';
+  const exactFixed95=order.items.filter(i=>!i.randomColor&&i.read<i.qtd&&
+   (equivalentSku(i.sku,sku)||(mamasPinkQR&&skuKey(i.sku)==='A5114-ROSA')));
   if(exactFixed95.length===1)return check(exactFixed95[0].sku,'qr-identificado',sku);
   const identified=v95RegisteredRandomQR(sku,order.items);
   if(identified)return check(identified.sku,'qr-identificado',sku);
@@ -2400,6 +2431,16 @@ function centerHasBars(video,ctx){
  }
  return lines>=2;
 }
+function applyCameraControl(track,name,value){
+ const initial=track.getConstraints?.()||{};
+ // Preserve 1080p, foco e os outros controles ao alterar uma propriedade.
+ const advanced=(initial.advanced||[]).map(current=>{
+  const next={...current};
+  delete next[name];
+  return next;
+ }).filter(current=>Object.keys(current).length);
+ return track.applyConstraints({...initial,advanced:[...advanced,{[name]:value}]});
+}
 function configureCameraZoom(reader,track,caps){
  const zoom=caps?.zoom;
  if(!zoom||!Number.isFinite(Number(zoom.min))||!Number.isFinite(Number(zoom.max))||Number(zoom.max)<=Number(zoom.min))return;
@@ -2422,7 +2463,7 @@ function configureCameraZoom(reader,track,caps){
    if(reader!==scanning)return;
    try{
     if(track?.readyState==='live'&&typeof track.applyConstraints==='function'){
-     await track.applyConstraints({advanced:[{zoom:value}]});
+     await applyCameraControl(track,'zoom',value);
     }else if(typeof reader.applyVideoConstraints==='function'){
      await reader.applyVideoConstraints({advanced:[{zoom:value}]});
     }else throw Error('Zoom não autorizado');
@@ -2440,7 +2481,7 @@ async function toggleTorch(){
  try{
   // Controlar a luz sem alterar o foco, a resolução ou reiniciar a captura.
   if(activeVideoTrack?.readyState==='live'&&typeof activeVideoTrack.applyConstraints==='function'){
-   await activeVideoTrack.applyConstraints({advanced:[{torch:desired}]});
+   await applyCameraControl(activeVideoTrack,'torch',desired);
   }else if(typeof reader.applyVideoConstraints==='function'){
    await reader.applyVideoConstraints({advanced:[{torch:desired}]});
   }else throw Error('Recurso não disponível');
@@ -2537,10 +2578,10 @@ async function scan(type,usarLeitorPadrao=false){
  try{
   // A API videoConstraints é experimental na biblioteca e sobrepõe facingMode.
   // Não utilizar getCameras() aqui: alguns iPhones perdem a prévia ao abrir outro stream.
-  // V34 experimental: decodifica com ZXing WASM; falha => leitor tradicional da V33.
+  // O leitor adaptativo é a primeira opção. O leitor tradicional permanece disponível.
   const leitorSolicitado=new URLSearchParams(location.search).get('leitor');
   const preferirWasm=!usarLeitorPadrao&&!wasmDisabledForSession&&
-   (leitorSolicitado==='wasm'||(!window.Html5Qrcode&&leitorSolicitado!=='padrao'))
+   leitorSolicitado!=='padrao'
    &&!!window.BarcodeDetectionAPI?.BarcodeDetector&&!!window.LeitorWasmBipador;
   if(!preferirWasm&&!window.Html5Qrcode){showMessage('Leitor padrão indisponível. Verifique a conexão.','danger');await closeScan();return}
   const formats=preferirWasm?[]:type==='list'?[Html5QrcodeSupportedFormats.QR_CODE]:[Html5QrcodeSupportedFormats.QR_CODE,Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.CODE_128];
@@ -2579,8 +2620,7 @@ async function scan(type,usarLeitorPadrao=false){
     barSamples=centerHasBars($('reader').querySelector('video'),ctx)?barSamples+1:0;
     if(barSamples<2)return;
     zoomTried=true;
-    const constraints=track.getConstraints();
-    track.applyConstraints({...constraints,advanced:[...(constraints.advanced||[]),{zoom:target}]}).then(()=>{
+    applyCameraControl(track,'zoom',target).then(()=>{
      if(reader!==scanning||reader.manualZoom)return;
      const actual=track.getSettings().zoom;
      if(Number.isFinite(actual)){$('zoomRange').value=actual;$('zoomValue').textContent=actual.toFixed(1)+'×';}
@@ -2665,8 +2705,7 @@ async function scan(type,usarLeitorPadrao=false){
   },{once:true});
   const caps=activeVideoTrack?.getCapabilities?.()||cameraCapabilities(reader,activeVideoTrack);
   if(caps?.focusMode?.includes('continuous')&&activeVideoTrack?.applyConstraints){
-   const track=activeVideoTrack, constraints=track.getConstraints?.()||{};
-   try{await track.applyConstraints({...constraints,advanced:[...(constraints.advanced||[]),{focusMode:'continuous'}]});}catch{}
+   try{await applyCameraControl(activeVideoTrack,'focusMode','continuous');}catch{}
    if(token!==scanGeneration||scanning!==reader)return;
   }
   configureCameraZoom(reader,activeVideoTrack,caps);
@@ -3558,6 +3597,7 @@ const V95_PHYSICAL_QRS=new Set(["220274-TRANSPARENTE", "60008-AZUL", "60008-PRET
 for(const code of ["WJ-2189-AZUL", "WJ-2189-PRETO", "WJ-2189-LARANJA"])V95_PHYSICAL_QRS.add(skuKey(code));
 for(const code of ["WJ-2670-PRETO-ADULTO", "WJ-2670-ROSA-ADULTO", "WJ-2670-PRATA-ADULTO", "WJ-2670-AZUL-ADULTO", "WJ-1626-ROSA"])V95_PHYSICAL_QRS.add(skuKey(code));
 for(const code of ["VT001-PRETO-P", "VT001-PRETO-M", "VT001-PRETO-G", "VT001-MARROM-P", "VT001-MARROM-M", "VT001-MARROM-G", "VT001-AZ CNT-P", "VT001-AZ CNT-M", "VT001-AZ CNT-G", "R003-LILÁS-P", "R003-LILÁS-M", "R003-LILÁS-G", "VT001-PINK-G", "VT001-POÁ VERMELHO-P", "VT001-POÁ VERMELHO-M", "VT001-POÁ VERMELHO-G", "VT001-VERM PIMENTA-M", "VT001-VERMELHO-P", "VT001-VERMELHO-M", "VT001-VERMELHO-G", "VT001-AZ MARINHO-P", "VT001-AZ MARINHO-M", "VT001-AZ MARINHO-G", "VT001-VD MILITAR-P", "VT001-VD MILITAR-M", "VT001-VD MILITAR-G", "V002-AZ CÉU-M", "V002 PRETO G", "V002-BRANCO-G", "V002-AZ CANETA-M", "V002 AZ CANETA G", "V002 PISTACHE M", "R003-AZ CANETA-P", "R003-AZ CANETA-M", "R003-AZ CANETA-G", "R003-RS BEBÊ-P", "R003-RS BEBÊ-M", "R003-RS BEBÊ-G", "R003-BRANCO-P", "R003-BRANCO-M", "R003-BRANCO-G", "R003 MARROM P", "R003-MARROM-M", "R003-MARROM-G", "R003-VD ÁGUA-P", "R003-VD ÁGUA-M", "R003-VD ÁGUA-G", "R003-PRETA-G", "R003-AMARELO-P", "R003-AMARELO-M", "R003-AMARELO-G", "R003-AZUL CEU-P", "R003-AZUL CEU-M", "R003-AZUL CEU-G", "R003-PRETO-M", "R003-AZ MARINHO-M", "R003-VERMELHO-P", "R003-VERMELHO-G", "V002-PRETO-M", "R003-PRETA-P", "R003-AZ MARINHO-P", "R003-AZ MARINHO-G", "V002-PINK-G", "V002-PINK M", "V002-AMARELO-M", "V002-MARROM-M", "V002-MARROM-G", "V002-VD MILITAR-M", "V002-VD MILITAR-G", "V002-VERMELHO-M"])V95_PHYSICAL_QRS.add(skuKey(code));
+for(const code of ["A8055-VERMELHO-LISTRADO", "A8055-VERDE-LISTRADA"])V95_PHYSICAL_QRS.add(skuKey(code));
 function v95RegisteredRandomQR(scanned,items){
  const code=skuKey(scanned);if(!V95_PHYSICAL_QRS.has(code)||hasRandomSkuMarker(code))return null;
  if(shopColorsIn(code).length!==1)return null;
@@ -3649,8 +3689,11 @@ function reviewPhysicalUnitV114(code,rows,items){
   instruction='Conferi um anel magnético para bit e a variação indicada na etiqueta. Cada anel exige um bipe.';
  }else if(base==='01946'&&code==='2869315019460'){
   // O mesmo EAN atende ambas as combinações de cores da mochila.
-  expected=['01946-PRETO-AZUL'];
-  instruction='Conferi que a mochila de astronauta é preta com detalhes azuis.';
+  expected=['01946-PRETO-AZUL','01946-PRETO-LARANJA'];
+ }else if(base==='MC-40876'&&code==='7908244608996'){
+  if(!rows.some(r=>catalogDistinctParts(r.cor).concat(catalogDistinctParts(r.variacoes)).some(c=>['AZUL','AZUL-ESCURO'].includes(v73Key(c)))))return false;
+  expected=['MC-40876-AZUL-ESCURO'];
+  instruction='Conferi que os óculos infantis são azul escuro.';
  }else if(base==='WJ-1734'){
   expected=['WJ-1734'];
   instruction='Conferi a régua de contorno de 12 cm e a cor indicada na etiqueta impressa.';
@@ -3658,6 +3701,10 @@ function reviewPhysicalUnitV114(code,rows,items){
  const possible=items.filter(i=>i.read<i.qtd&&(hasSkuPrefix(base,i.sku)||expected.includes(i.sku)));
  if(possible.length!==1||!expected.includes(possible[0].sku))return false;
  const item=possible[0];
+ if(base==='01946'){
+  const color=item.sku.endsWith('-AZUL')?'azuis':'laranja';
+  instruction='Conferi que a mochila de astronauta é preta com detalhes '+color+'.';
+ }
  openEANReview(code,[{sku:item.sku,title:instruction,source:'pedido-visual'}],[item],[base]);
  $('eanReviewDescription').textContent='Confirme a unidade em mãos antes de contabilizar.';
  return true;
@@ -4216,7 +4263,7 @@ updateFlow=function(){_previousUpdateFlow();refreshSimpleUI()};
 
 renderListHistory();renderDashboard();
 // Pre-aquece o modulo WebAssembly sem interromper a primeira bipagem.
-try{const prepare=window.BarcodeDetectionAPI?.prepareZXingModule;if(typeof prepare==='function')Promise.resolve(prepare()).catch(e=>console.warn('ZXing WASM indisponível, leitor padrão será usado',e))}catch(e){}
+try{const prepare=window.BarcodeDetectionAPI?.prepareZXingModule;if(typeof prepare==='function')Promise.resolve(prepare({overrides:{locateFile:(name,prefix)=>name.endsWith('.wasm')?new URL('./zxing_reader.wasm',location.href).href:prefix+name},fireImmediately:true})).catch(e=>console.warn('ZXing WASM indisponível, leitor padrão será usado',e))}catch(e){}
 renderHistory();render();if(session){const saved=$('saveIndicator');if(saved)saved.textContent='● Sessão restaurada neste iPhone'}if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
 
