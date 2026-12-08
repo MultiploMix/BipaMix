@@ -278,18 +278,11 @@ button.finish-quick{background:#243148!important;color:#fff!important;border-rad
 #v68LabelCue strong{font-size:clamp(20px,5vw,26px);font-weight:900;letter-spacing:.01em}
 #v68LabelCue small{font-size:clamp(15px,4vw,19px);font-weight:750;letter-spacing:.015em}
 @media(prefers-reduced-motion:reduce){#v68LabelCue{transition:none}}
-#eanSizeConfirmPanel,#eanConfirm,#sharedEANCheckPanel,#sharedEANConfirm{display:none!important}#eanChoices .ean-choice,#sharedEANChoices .ean-choice{min-height:64px;cursor:pointer;touch-action:manipulation}
-/* V124 — Câmera nativa do iPhone (capture="environment") */
-#operatorCard .native-camera-btn{display:block;width:100%;min-height:46px;padding:11px 12px;margin:-6px 0 14px;border:1px solid #cbd5e1;border-radius:12px;background:#f4f7fb;color:#24354c;font-size:14px;font-weight:750;box-shadow:none;touch-action:manipulation}
-#operatorCard .native-camera-btn.hidden{display:none!important}
-#operatorCard .native-camera-btn.highlight{background:#fff3ec;border-color:#ee4d2d;color:#b8341b;box-shadow:0 0 0 2px rgba(238,77,45,.18)}
-#nativeCameraInput,#nativeCameraScanHost{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
-</style><style>#cameraPanel #discardCamera{display:none}body.scanning-product:has(#discardQuick:not(.hidden)) #cameraPanel #discardCamera{display:block}</style></head><body><div id="scanVisual" class="hidden" role="status" aria-live="assertive"><div class="result"><div class="symbol" id="scanSymbol"></div><div class="status" id="scanStatus"></div><div class="detail" id="scanDetail"></div></div></div><header><div class="brand-head"><img src="logo-multiplo-mix.png" alt="Logo Múltiplo Mix Importados"><div>Bipador Universal<small>Conferência de pedidos</small><span class="app-version">V124 · CÂMERA NATIVA IPHONE</span></div></div></header><main><section class="card" id="identification"><h2>Iniciar conferência</h2><p class="form-sub">Preencha seus dados para começar.</p><form id="identForm"><label class="form-label" for="operatorName">Nome</label><input autocomplete="name" id="operatorName" maxlength="100" placeholder="Nome do funcionário" required=""/><label class="form-label">Data e hora automáticas</label><div aria-live="polite" class="notice date-readonly" id="automaticDateTime"></div><label class="form-label" for="accountName">Conta</label><input id="accountName" list="accounts" maxlength="100" placeholder="Selecione ou digite a conta" required=""/><datalist id="accounts"></datalist><label class="form-label" for="listName">Lista</label><input id="listName" maxlength="120" placeholder="Identificação da lista" required=""/><button type="submit">Iniciar conferência →</button></form><button class="secondary" id="openCatalogBefore" type="button">⚙ Gerenciar EANs (responsável)</button></section><div class="hidden" id="workspace"><div aria-live="polite" class="quick-status small-status" id="quickStatus" role="status"></div><section class="card operator-card" id="operatorCard">
+#eanSizeConfirmPanel,#eanConfirm,#sharedEANCheckPanel,#sharedEANConfirm{display:none!important}#eanChoices .ean-choice,#sharedEANChoices .ean-choice{min-height:64px;cursor:pointer;touch-action:manipulation}</style><style>#cameraPanel #discardCamera{display:none}body.scanning-product:has(#discardQuick:not(.hidden)) #cameraPanel #discardCamera{display:block}</style></head><body><div id="scanVisual" class="hidden" role="status" aria-live="assertive"><div class="result"><div class="symbol" id="scanSymbol"></div><div class="status" id="scanStatus"></div><div class="detail" id="scanDetail"></div></div></div><header><div class="brand-head"><img src="logo-multiplo-mix.png" alt="Logo Múltiplo Mix Importados"><div>Bipador Universal<small>Conferência de pedidos</small><span class="app-version">V123 · CONFERÊNCIA POR EAN E SKU</span></div></div></header><main><section class="card" id="identification"><h2>Iniciar conferência</h2><p class="form-sub">Preencha seus dados para começar.</p><form id="identForm"><label class="form-label" for="operatorName">Nome</label><input autocomplete="name" id="operatorName" maxlength="100" placeholder="Nome do funcionário" required=""/><label class="form-label">Data e hora automáticas</label><div aria-live="polite" class="notice date-readonly" id="automaticDateTime"></div><label class="form-label" for="accountName">Conta</label><input id="accountName" list="accounts" maxlength="100" placeholder="Selecione ou digite a conta" required=""/><datalist id="accounts"></datalist><label class="form-label" for="listName">Lista</label><input id="listName" maxlength="120" placeholder="Identificação da lista" required=""/><button type="submit">Iniciar conferência →</button></form><button class="secondary" id="openCatalogBefore" type="button">⚙ Gerenciar EANs (responsável)</button></section><div class="hidden" id="workspace"><div aria-live="polite" class="quick-status small-status" id="quickStatus" role="status"></div><section class="card operator-card" id="operatorCard">
 <div class="operator-topbar"><div class="operator-kicker"><span class="live-dot"></span><span id="miniSession">Conferência em andamento</span></div><button id="discardQuick" class="discard-quick hidden" type="button" aria-label="Descartar pedido atual">✕ Descartar pedido</button></div>
 <h2 class="stage-title" id="stageTitle">Leia a etiqueta do pedido</h2>
 <p class="stage-help" id="stageHelp">Aponte a câmera para o QR Code da etiqueta.</p>
 <button class="primary-scan" id="primaryScan" type="button">▣ Ler etiqueta do pedido</button>
-<button id="nativeCameraQuick" class="native-camera-btn" type="button">📸 Ler etiqueta (câmera nativa iPhone)</button>
 <button id="manualToggle" class="manual-toggle hidden" type="button" aria-controls="manualEntry" aria-expanded="false">⌨ Digitar EAN ou SKU</button>
 <form id="manualEntry" class="manual-entry hidden" autocomplete="off">
 <label for="quickCode">Código do produto</label>
@@ -327,11 +320,10 @@ button.finish-quick{background:#243148!important;color:#fff!important;border-rad
 <input aria-label="Ajustar zoom da câmera" id="zoomRange" max="2" min="1" step="0.1" type="range" value="1"/>
 </div>
 <button aria-pressed="false" class="camera-torch" disabled="" id="torchButton" type="button">🔦 Lanterna</button>
-<button id="nativeCameraInPanel" type="button" class="camera-torch" title="Usar câmera nativa do iPhone">📸 Foto</button>
 </div>
 <div aria-live="polite" class="camera-status" id="cameraStatus" role="status"></div>
 <select aria-label="Selecionar câmera" class="hidden" id="cameraChoice"><option value="">Câmera traseira automática</option></select>
-</section><input id="nativeCameraInput" type="file" accept="image/*" capture="environment" aria-label="Capturar QR Code ou EAN pela câmera nativa do iPhone"/><div id="nativeCameraScanHost" aria-hidden="true"></div></div></main><section id="catalogPanel" class="catalog-overlay hidden" role="dialog" aria-modal="true" aria-label="Cadastro de EAN e SKU">
+</section></div></main><section id="catalogPanel" class="catalog-overlay hidden" role="dialog" aria-modal="true" aria-label="Cadastro de EAN e SKU">
   <div class="catalog-sheet">
     <div class="catalog-head"><div><h2>Cadastro de EANs e SKUs</h2><small>Catálogo local ou compartilhado entre aparelhos</small></div><button id="closeCatalog" type="button" class="catalog-exit" aria-label="Fechar cadastro">✕</button></div>
     <div class="catalog-pad">
@@ -2745,192 +2737,10 @@ async function scan(type,usarLeitorPadrao=false){
     wasmDisabledForSession=true;
     await scan(type,true);return;
    }
-   await closeScan();
-   const errText=String(e?.name||'')+' '+String(e?.message||e||'');
-   const isPermissionErr=/NotAllowedError|PermissionDeniedError|denied|permiss|not allowed/i.test(errText);
-   const msg=isPermissionErr
-    ?'Câmera bloqueada no Safari. Para liberar: toque em "aA" na barra de endereço → Ajustes do Site → Câmera → Permitir. Ou use o botão "📸 câmera nativa iPhone" abaixo.'
-    :'Não foi possível iniciar a câmera: '+(e?.message||e);
-   if(isPermissionErr)$('nativeCameraQuick')?.classList.add('highlight');
-   if(type==='ean-catalog'){openCatalog();alert(msg)}else showMessage(msg,'danger')
+   await closeScan();const msg='Não foi possível iniciar a câmera: '+(e?.message||e);if(type==='ean-catalog'){openCatalog();alert(msg)}else showMessage(msg,'danger')
   }
  }
 }
-
-// === V124 CÂMERA NATIVA DO IPHONE (capture="environment") ===
-// Abre o app Câmera padrão do iOS sem depender da permissão WebRTC do Safari.
-let nativeCameraMode=null, nativeCameraBusy=false;
-function openNativeCamera(mode){
- if(nativeCameraBusy)return;
- const targetMode=mode||(order?'product':'order');
- nativeCameraMode=targetMode==='product'&&!order?'order':targetMode;
- unlockAudio();
- const input=$('nativeCameraInput');
- if(!input){showMessage('Captura pela câmera nativa indisponível.','danger');return;}
- input.value='';
- input.click(); // Síncrono no gesto do usuário para o Safari iOS não bloquear.
- if(scanning)void closeScan();
-}
-function loadImageFromFile(file){
- if(typeof createImageBitmap==='function'){
-  return createImageBitmap(file).catch(()=>loadHtmlImageFromFile(file));
- }
- return loadHtmlImageFromFile(file);
-}
-function loadHtmlImageFromFile(file){
- return new Promise((resolve,reject)=>{
-  const url=URL.createObjectURL(file);
-  const img=new Image();
-  img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};
-  img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Não foi possível abrir a foto da câmera.'));};
-  img.src=url;
- });
-}
-function stretchCanvasContrast(canvas,ctx){
- const frame=ctx.getImageData(0,0,canvas.width,canvas.height),pixels=frame.data;
- const bins=new Uint32Array(256);
- let samples=0;
- for(let i=0;i<pixels.length;i+=16){
-  const gray=(pixels[i]*77+pixels[i+1]*150+pixels[i+2]*29)>>8;
-  bins[gray]++;samples++;
- }
- const tail=Math.max(1,Math.floor(samples*.02));
- let low=0,high=255,below=0,above=0;
- while(low<255&&(below+=bins[low])<tail)low++;
- while(high>0&&(above+=bins[high])<tail)high--;
- const range=high-low;
- if(range<12||range>=210)return false;
- const contrast=Math.min(5,255/range);
- for(let i=0;i<pixels.length;i+=4){
-  const gray=(pixels[i]*77+pixels[i+1]*150+pixels[i+2]*29)>>8;
-  pixels[i]=pixels[i+1]=pixels[i+2]=Math.max(0,Math.min(255,128+(gray-(low+high)/2)*contrast));
- }
- ctx.putImageData(frame,0,0);
- return true;
-}
-function pickDecodedValue(found,mode,width,height){
- let chosen=null,nearest=Infinity;
- for(const item of found||[]){
-  if(typeof item?.rawValue!=='string'||!item.rawValue.trim())continue;
-  const val=item.rawValue.trim();
-  const isLabel=/(?:^|[\s;])(?:P|PEDIDO)\s*:/i.test(val)&&/SKU\s*:/i.test(val);
-  if(mode==='order'&&!isLabel)continue;
-  if(mode==='product'&&isLabel)continue;
-  const box=item.boundingBox;
-  const dx=box?(box.x+box.width/2)/width-.5:0;
-  const dy=box?(box.y+box.height/2)/height-.5:0;
-  const dist=dx*dx+dy*dy;
-  if(dist<nearest){nearest=dist;chosen=val;}
- }
- return chosen;
-}
-async function decodeNativeCameraImage(file,mode){
- const formats=mode==='order'||mode==='list'?['qr_code']:mode==='ean-catalog'?['ean_13','ean_8','upc_a','code_128']:['qr_code','ean_13','ean_8','upc_a','code_128'];
- // 1) Tenta ZXing WebAssembly (mesmo motor de alta precisão do leitor ao vivo).
- if(window.BarcodeDetectionAPI?.BarcodeDetector){
-  let source=null;
-  try{
-   source=await loadImageFromFile(file);
-   const sw=source.naturalWidth||source.width,sh=source.naturalHeight||source.height;
-   if(sw&&sh){
-    const detector=new window.BarcodeDetectionAPI.BarcodeDetector({formats});
-    const canvas=document.createElement('canvas');
-    const ctx=canvas.getContext('2d',{willReadFrequently:true});
-    const runPass=(sx,sy,cropW,cropH,maxSide,enhance=false)=>{
-     const scale=Math.min(1,maxSide/Math.max(cropW,cropH));
-     canvas.width=Math.max(160,Math.round(cropW*scale));
-     canvas.height=Math.max(160,Math.round(cropH*scale));
-     ctx.drawImage(source,sx,sy,cropW,cropH,0,0,canvas.width,canvas.height);
-     if(enhance&&!stretchCanvasContrast(canvas,ctx))return Promise.resolve([]);
-     return detector.detect(canvas);
-    };
-    let found=await runPass(0,0,sw,sh,2048,false);
-    let value=pickDecodedValue(found,mode,canvas.width,canvas.height);
-    if(value)return value;
-    // Recorte central (72%) para códigos menores no centro da foto.
-    const cw=sw*.72,ch=sh*.72,cx=(sw-cw)/2,cy=(sh-ch)/2;
-    found=await runPass(cx,cy,cw,ch,1920,false);
-    value=pickDecodedValue(found,mode,canvas.width,canvas.height);
-    if(value)return value;
-    // Mesma região central com realce de contraste.
-    found=await runPass(cx,cy,cw,ch,1920,true);
-    value=pickDecodedValue(found,mode,canvas.width,canvas.height);
-    if(value)return value;
-   }
-  }catch(err){
-   console.warn('Bipador V124: WASM falhou na foto nativa, tentando Html5Qrcode',err);
-  }finally{
-   if(source&&typeof source.close==='function')try{source.close();}catch(e){}
-  }
- }
- // 2) Fallback: Html5Qrcode.scanFile
- if(window.Html5Qrcode){
-  const html5Formats=mode==='list'||mode==='order'
-   ?[Html5QrcodeSupportedFormats.QR_CODE]
-   :[Html5QrcodeSupportedFormats.QR_CODE,Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.CODE_128];
-  const host=$('nativeCameraScanHost');
-  if(host)host.innerHTML='';
-  const scanner=new Html5Qrcode('nativeCameraScanHost',{formatsToSupport:html5Formats,useBarCodeDetectorIfSupported:false,verbose:false});
-  try{
-   const text=await scanner.scanFile(file,false);
-   if(typeof text==='string'&&text.trim())return text.trim();
-  }catch(e){
-  }finally{
-   try{scanner.clear();}catch(e){}
-   if(host)host.innerHTML='';
-  }
- }
- return null;
-}
-$('nativeCameraInput')?.addEventListener('change',async e=>{
- const file=e.target.files?.[0];
- e.target.value='';
- if(!file)return;
- const mode=nativeCameraMode||(order?'product':'order');
- nativeCameraBusy=true;
- const btn=$('nativeCameraQuick');
- const prevText=btn?btn.textContent:'';
- if(btn){btn.disabled=true;btn.textContent='⏳ Lendo código na foto…';}
- showMessage('Lendo código na foto da câmera nativa…');
- try{
-  const text=await decodeNativeCameraImage(file,mode);
-  if(!text){
-   const msg='Nenhum QR Code ou código de barras reconhecido na foto. Aproxime mais, mantenha o foco nítido e tente novamente.';
-   if(mode==='ean-catalog'){openCatalog();alert(msg);}else{showMessage(msg,'danger');signal(false,'Código não reconhecido na foto');}
-   return;
-  }
-  $('nativeCameraQuick')?.classList.remove('highlight');
-  if(mode==='order'){
-   if(!/(?:^|[\s;])(?:P|PEDIDO)\s*:/i.test(text)||!/SKU\s*:/i.test(text)){
-    showMessage('⛔ A foto não contém um QR Code de etiqueta de pedido válido.','danger');
-    signal(false,'QR de etiqueta inválido');
-    return;
-   }
-   const before=order?.id||null;
-   load(text);
-   if(order&&order.id!==before){heldOrderLabel='';v68SignalLabelRead();}
-  }else if(mode==='product'){
-   if(/(?:^|[\s;])(?:P|PEDIDO)\s*:/i.test(text)&&/SKU\s*:/i.test(text)){
-    showMessage('⛔ Este é um QR Code de etiqueta do pedido, não do produto.','danger');
-    signal(false,'Leia o código do produto');
-    return;
-   }
-   processProductCode(text);
-  }else if(mode==='list'){
-   importMaster(text);
-  }else if(mode==='ean-catalog'){
-   $('catalogEAN').value=text.trim();
-   openCatalog();
-  }
- }catch(err){
-  const msg='Falha ao ler a foto: '+(err?.message||err);
-  if(mode==='ean-catalog'){openCatalog();alert(msg);}else showMessage(msg,'danger');
- }finally{
-  nativeCameraBusy=false;
-  if(btn){btn.disabled=false;btn.textContent=prevText||'📸 Usar câmera nativa do iPhone';}
-  refreshSimpleUI();
- }
-});
 
 
 // === V24 CATÁLOGO EAN ↔ SKU ===
@@ -4416,11 +4226,6 @@ function refreshSimpleUI(){
   $('stageHelp').textContent=!has?'Aponte a câmera para o QR Code da etiqueta.':done?'Todos os itens estão corretos. Continue para o próximo pedido.':order.kitGroups?.length?'Este pedido contém kit: bipes separados para cada produto.':'Bipe o QR Code ou EAN de cada produto.';
   btn.textContent=!has?'▣ Ler etiqueta': '▣ Ler produto';
   btn.classList.toggle('hidden',!!done);
-  const nativeBtn=$('nativeCameraQuick');
-  if(nativeBtn&&!nativeCameraBusy){
-    nativeBtn.textContent=!has?'📸 Ler etiqueta (câmera nativa iPhone)':'📸 Ler produto (câmera nativa iPhone)';
-    nativeBtn.classList.toggle('hidden',!!done);
-  }
   $('discardQuick').classList.toggle('hidden',!has);
   $('manualToggle').classList.toggle('hidden',!has||done);
   if(!has||done){$('manualEntry').classList.add('hidden');$('manualToggle').setAttribute('aria-expanded','false');$('quickCode').value='';}
@@ -4433,8 +4238,6 @@ function refreshSimpleUI(){
   $('finishQuick').classList.toggle('hidden',!listRecords.length);
 }
 $('primaryScan').onclick=()=>{if(!order){$('scanOrder').click();return}if(!order.items.every(i=>i.read===i.qtd))$('scanProduct').click()};
-$('nativeCameraQuick').onclick=()=>{if(!order){openNativeCamera('order');return}if(!order.items.every(i=>i.read===i.qtd))openNativeCamera('product')};
-$('nativeCameraInPanel').onclick=()=>openNativeCamera(activeScanType||(order?'product':'order'));
 $('finishQuick').onclick=()=>$('finishList').click();
 $('discardQuick').onclick=()=>$('reset').click();
 $('manualToggle').onclick=()=>{
