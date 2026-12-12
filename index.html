@@ -278,7 +278,7 @@ button.finish-quick{background:#243148!important;color:#fff!important;border-rad
 #v68LabelCue strong{font-size:clamp(20px,5vw,26px);font-weight:900;letter-spacing:.01em}
 #v68LabelCue small{font-size:clamp(15px,4vw,19px);font-weight:750;letter-spacing:.015em}
 @media(prefers-reduced-motion:reduce){#v68LabelCue{transition:none}}
-#eanSizeConfirmPanel,#eanConfirm,#sharedEANCheckPanel,#sharedEANConfirm{display:none!important}#eanChoices .ean-choice,#sharedEANChoices .ean-choice{min-height:64px;cursor:pointer;touch-action:manipulation}</style><style>#cameraPanel #discardCamera{display:none}body.scanning-product:has(#discardQuick:not(.hidden)) #cameraPanel #discardCamera{display:block}</style></head><body><div id="scanVisual" class="hidden" role="status" aria-live="assertive"><div class="result"><div class="symbol" id="scanSymbol"></div><div class="status" id="scanStatus"></div><div class="detail" id="scanDetail"></div></div></div><header><div class="brand-head"><img src="logo-multiplo-mix.png" alt="Logo Múltiplo Mix Importados"><div>Bipador Universal<small>Conferência de pedidos</small><span class="app-version">V123 · CONFERÊNCIA POR EAN E SKU</span></div></div></header><main><section class="card" id="identification"><h2>Iniciar conferência</h2><p class="form-sub">Preencha seus dados para começar.</p><form id="identForm"><label class="form-label" for="operatorName">Nome</label><input autocomplete="name" id="operatorName" maxlength="100" placeholder="Nome do funcionário" required=""/><label class="form-label">Data e hora automáticas</label><div aria-live="polite" class="notice date-readonly" id="automaticDateTime"></div><label class="form-label" for="accountName">Conta</label><input id="accountName" list="accounts" maxlength="100" placeholder="Selecione ou digite a conta" required=""/><datalist id="accounts"></datalist><label class="form-label" for="listName">Lista</label><input id="listName" maxlength="120" placeholder="Identificação da lista" required=""/><button type="submit">Iniciar conferência →</button></form><button class="secondary" id="openCatalogBefore" type="button">⚙ Gerenciar EANs (responsável)</button></section><div class="hidden" id="workspace"><div aria-live="polite" class="quick-status small-status" id="quickStatus" role="status"></div><section class="card operator-card" id="operatorCard">
+#eanSizeConfirmPanel,#eanConfirm,#sharedEANCheckPanel,#sharedEANConfirm{display:none!important}#eanChoices .ean-choice,#sharedEANChoices .ean-choice{min-height:64px;cursor:pointer;touch-action:manipulation}</style><style>#cameraPanel #discardCamera{display:none}body.scanning-product:has(#discardQuick:not(.hidden)) #cameraPanel #discardCamera{display:block}</style></head><body><div id="scanVisual" class="hidden" role="status" aria-live="assertive"><div class="result"><div class="symbol" id="scanSymbol"></div><div class="status" id="scanStatus"></div><div class="detail" id="scanDetail"></div></div></div><header><div class="brand-head"><img src="logo-multiplo-mix.png" alt="Logo Múltiplo Mix Importados"><div>Bipador Universal<small>Conferência de pedidos</small><span class="app-version">V125 · CONFERÊNCIA POR EAN E SKU</span></div></div></header><main><section class="card" id="identification"><h2>Iniciar conferência</h2><p class="form-sub">Preencha seus dados para começar.</p><form id="identForm"><label class="form-label" for="operatorName">Nome</label><input autocomplete="name" id="operatorName" maxlength="100" placeholder="Nome do funcionário" required=""/><label class="form-label">Data e hora automáticas</label><div aria-live="polite" class="notice date-readonly" id="automaticDateTime"></div><label class="form-label" for="accountName">Conta</label><input id="accountName" list="accounts" maxlength="100" placeholder="Selecione ou digite a conta" required=""/><datalist id="accounts"></datalist><label class="form-label" for="listName">Lista</label><input id="listName" maxlength="120" placeholder="Identificação da lista" required=""/><button type="submit">Iniciar conferência →</button></form><button class="secondary" id="openCatalogBefore" type="button">⚙ Gerenciar EANs (responsável)</button></section><div class="hidden" id="workspace"><div aria-live="polite" class="quick-status small-status" id="quickStatus" role="status"></div><section class="card operator-card" id="operatorCard">
 <div class="operator-topbar"><div class="operator-kicker"><span class="live-dot"></span><span id="miniSession">Conferência em andamento</span></div><button id="discardQuick" class="discard-quick hidden" type="button" aria-label="Descartar pedido atual">✕ Descartar pedido</button></div>
 <h2 class="stage-title" id="stageTitle">Leia a etiqueta do pedido</h2>
 <p class="stage-help" id="stageHelp">Aponte a câmera para o QR Code da etiqueta.</p>
@@ -1761,6 +1761,57 @@ function confirmedPackV100(sku, variation) {
  return null;
 }
 
+function labelPackV125(sku,variation){
+ const model=v73Key(sku),description=v73Key(variation);
+ if(model==='NS-1566-2UN'&&description==='2-BOLAS-SMILE-AMARELAS')
+  return {stockSku:'NS-1566-AMARELO',unitsPerSet:2};
+ if(model==='WJ1701-ALEATORIA'&&description==='5-UNID-COR-ALEATORIA')
+  return {stockSku:'WJ-1701',unitsPerSet:5,anyColor:true};
+ if(model==='WL-1455-KIT-COM-2'&&description==='DISCO-DE-CORTE-DIAMANTADO-KIT-2-DISCOS')
+  return {stockSku:'WL-1455',unitsPerSet:2};
+ if(model==='KIT-2-PARES-DE-LUVA-PRETA-ADULTO'&&!description)
+  return {stockSku:'A5070-PRETO-ADULTO',unitsPerSet:2};
+ if(model==='1-PAR-LUVA-INFANTIL-VERMELHA-4-A-8-ANOS'&&!description)
+  return {stockSku:'B5084-VERMELHO-4-8-ANOS',unitsPerSet:1};
+ if(model==='A8055-7UN-VERDE'){
+  if(!/^7(?:UN|-(?:UN|UNID|PARES))-(?:MEIAO|MEIOES)-VERDE(?:-|$)/.test(description))
+   throw Error('Meião A8055: confirme a quantidade do kit verde na origem. O SKU informa 7 e a descrição do pedido precisa confirmar essa quantidade.');
+  return {stockSku:'A8055-VERDE',unitsPerSet:7};
+ }
+ if(model==='MC40876-MC12467'){
+  const kit=description.match(/^OCULOS-PRETO-BOIA-(AZUL|ROSA|LARANJA|VERMELHA)-(1-KIT|2-KITS)$/);
+  if(kit)return {stockSku:'MC-40876-PRETO + MC12467-'+(kit[1]==='VERMELHA'?'VERMELHO':kit[1]),unitsPerSet:Number(kit[2][0])};
+ }
+ if(model==='MC12467'){
+  const color=description.match(/^1UN-BOIA-DE-BRACO-(AZUL|ROSA|LARANJA|VERMELHA)$/);
+  if(color)return {stockSku:'MC12467-'+(color[1]==='VERMELHA'?'VERMELHO':color[1]),unitsPerSet:1};
+ }
+ const single={
+  'WJ-1733-A|VERMELHA-25-CM':'WJ-1733-VERMELHO',
+  'NS-4984-AZ|BOIA-AZUL-C-COBERTURA':'NS-4984-AZUL',
+  'NS-4984-RS|BOIA-ROSA-C-COBERTURA':'NS-4984-ROSA',
+  'NS-4985-RS|BOIA-ROSA-S-COBERTURA':'NS-4985-ROSA',
+  'NS-4985-VD|BOIA-VERDE-S-COBERTURA':'NS-4985-VERDE',
+  'NS-4985-LL|BOIA-LILAS-S-COBERTURA':'NS-4985-LILAS',
+  '01950-AZ|MOCHILA-DRAGAOZINHO-AZUL':'01950-AZUL',
+  '01950-AZM|MOCHILA-DRAGAOZINHO-AZ-MARINHO':'01950-AZUL-MARINHO',
+  'F-421-PTO|ORGANIZAD-OR-PRETO':'F-421-PRETO',
+  'F-421-PTO|ORGANIZADOR-PRETO':'F-421-PRETO',
+  'F-421-PT|ORGANIZADOR-PRETO':'F-421-PRETO',
+  'F-421-RS|ORGANIZADOR-ROSA':'F-421-ROSA',
+  'BRASIL-CINZA|1-UNID-PATCH-BRASIL-CINZA':'BRASIL-CINZA',
+  'AB-630|CALCANHEIRA-GEL-SILICONE-P':'AB-630-P',
+  'CG9436-CR|FUN-AZUL-C-CARAMELO':'CG9436-CR',
+  'WL1078|1UN-PAREDE-PRETA':'WL-1078',
+  '2374|':'WJ-2374',
+  '2374|1UN-FACA-DUPLA':'WJ-2374',
+  'WL-1610|':'WJ-1610',
+  '4971|':'NS-4971',
+  'AY-0235-AZUL-ESCURO|':'AY-0235-AZUL-ESCURO'
+ }[model+'|'+description];
+ return single?{stockSku:single,unitsPerSet:1}:null;
+}
+
 function parseOrder(raw){
  const s=repairLegacyQrTextV62(repairLegacyQrTextV63(repairLegacyQrTextV64(repairLegacyQrTextV65(v72ExpandValidatedOrder(v73RepairText(raw)))))).replace(/\\r\\n|\\n|\\r/g,'\n').replace(/\r\n|\r/g,'\n').trim();
  const idMatch=s.match(/(?:^|[\s;])(?:PEDIDO|P)\s*:\s*(.*?)(?=\s*(?:RASTREIO|SKU)\s*:|$)/i);
@@ -1791,7 +1842,7 @@ function parseOrder(raw){
   if(embeddedRandom&&!variation)variation='ALEATORIA';
   // A modalidade ALEATORIA pode aparecer no SKU, no campo V:, ou em ambos.
   // O restante da descricao comercial nao deve ser acrescentado ao SKU fisico.
-  const knownPack=labelPackV118(sku,variation)||labelPackV114(sku,variation)||labelPackV113(sku,variation)||labelPackV112(sku,variation)||labelPackV110(sku,variation)||labelPackV104(sku,variation)||labelPackV102(sku,variation)||confirmedPackV100(sku,variation)||knownPhysicalPackV99(sku,variation)||knownPhysicalPackV98(sku,variation)||knownPhysicalPackV97(sku,variation)||knownPhysicalPackV96(sku,variation)||knownPhysicalPackV94(sku,variation)||knownPhysicalPackV93(sku,variation)||knownPhysicalPackV90(sku,variation)||knownPhysicalPackV84(sku,variation)||knownPhysicalPackV83(sku,variation)||knownPhysicalPackV80(sku,variation)||knownPhysicalPackV79(sku,variation)||knownPhysicalPackV78(sku,variation)||knownPhysicalPackV77(sku,variation)||knownPhysicalPackV76(sku,variation)||knownPhysicalPackV74(sku,variation)||knownPhysicalPackV73(sku,variation)||knownPhysicalPackV72(sku,variation)||knownPhysicalPackV71(sku,variation)||knownPhysicalPackV69(sku,variation)||knownPhysicalPackV67(sku,variation)||knownPhysicalPackV65(sku,variation)||knownPhysicalPackV64(sku,variation)||knownPhysicalPackV63(sku,variation)||knownPhysicalPackV62(sku,variation)||knownPhysicalPackV61(sku,variation)||knownPhysicalPackV60(sku,variation)||knownPhysicalPackV59(sku,variation);
+  const knownPack=labelPackV125(sku,variation)||labelPackV118(sku,variation)||labelPackV114(sku,variation)||labelPackV113(sku,variation)||labelPackV112(sku,variation)||labelPackV110(sku,variation)||labelPackV104(sku,variation)||labelPackV102(sku,variation)||confirmedPackV100(sku,variation)||knownPhysicalPackV99(sku,variation)||knownPhysicalPackV98(sku,variation)||knownPhysicalPackV97(sku,variation)||knownPhysicalPackV96(sku,variation)||knownPhysicalPackV94(sku,variation)||knownPhysicalPackV93(sku,variation)||knownPhysicalPackV90(sku,variation)||knownPhysicalPackV84(sku,variation)||knownPhysicalPackV83(sku,variation)||knownPhysicalPackV80(sku,variation)||knownPhysicalPackV79(sku,variation)||knownPhysicalPackV78(sku,variation)||knownPhysicalPackV77(sku,variation)||knownPhysicalPackV76(sku,variation)||knownPhysicalPackV74(sku,variation)||knownPhysicalPackV73(sku,variation)||knownPhysicalPackV72(sku,variation)||knownPhysicalPackV71(sku,variation)||knownPhysicalPackV69(sku,variation)||knownPhysicalPackV67(sku,variation)||knownPhysicalPackV65(sku,variation)||knownPhysicalPackV64(sku,variation)||knownPhysicalPackV63(sku,variation)||knownPhysicalPackV62(sku,variation)||knownPhysicalPackV61(sku,variation)||knownPhysicalPackV60(sku,variation)||knownPhysicalPackV59(sku,variation);
   const components=splitKitComponents(knownPack?.stockSku||sku),isKit=components.length>1,randomColor=(knownPack?.anyColor||embeddedRandom||commercialRandom)&&knownPack?.stockSku!=='INT-WJ503-KIT10-COLORIDAS';
   const unitsPerSet=knownPack?knownPack.unitsPerSet:(!isKit?physicalUnitsPerSet(sku,variation):1);
   const physicalQty=q*unitsPerSet;
@@ -2796,6 +2847,19 @@ function skuKey(v){
  if(commercialSku)return commercialSku;
  let key=norm(v).replace(/^#+/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[–—_\s]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+ const scopedAliases={
+  'F-421-RS':'F-421-ROSA',
+  'F-421-PTO':'F-421-PRETO',
+  'F-421-PT':'F-421-PRETO',
+  'NS-4984-AZ':'NS-4984-AZUL',
+  'NS-4984-RS':'NS-4984-ROSA',
+  '01950-AZ':'01950-AZUL',
+  '01950-AZM':'01950-AZUL-MARINHO',
+  'AB.630-P':'AB-630-P',
+  '4971':'NS-4971',
+  'WL1078':'WL-1078'
+ };
+ if(scopedAliases[key])return scopedAliases[key];
  if(key==='120-PRETA')return 'WJ-054';
  if(key==='120-PRATA')return 'WJ-053';
  key=key.replace(/^4975-(AZUL-MARINHO|AZUL-CLARO|ROSA|ROXO|LARANJA)$/, (_,color)=>'NS-4975-'+color);
@@ -3668,13 +3732,12 @@ function directCatalogItemV102(rows,items){
   skuKey(choices[0].sku)===expected?choices[0]:null;
 }
 function stripedSockReviewV112(rows,items){
- if(!rows.every(row=>skuKey(row.sku)==='A8055'))return null;
+ if(!rows.every(row=>skuKey(row.sku)==='A8055'))return [];
  const pending=items.filter(item=>item.read<item.qtd&&hasSkuPrefix('A8055',item.sku));
- if(pending.length!==1)return null;
- const item=pending[0];
- const color=({'A8055-AZUL-LISTRADA':'AZUL','A8055-PRETA-LISTRADA':'PRETO'})[item.sku];
- const registered=rows.some(row=>shopColorsIn(v73Key([row.cor,row.variacoes].filter(Boolean).join(' '))).includes(color));
- return color&&registered?item:null;
+ const stripedColors={'A8055-AZUL-LISTRADA':'AZUL','A8055-PRETA-LISTRADA':'PRETO'};
+ if(pending.some(item=>!stripedColors[item.sku]))return [];
+ const registered=rows.flatMap(row=>shopColorsIn(v73Key([row.cor,row.variacoes].filter(Boolean).join(' '))));
+ return pending.filter(item=>registered.includes(stripedColors[item.sku]));
 }
 // A inspeção compara o produto em mãos com a embalagem ou a etiqueta impressa.
 function reviewPhysicalUnitV114(code,rows,items){
@@ -3694,11 +3757,32 @@ function reviewPhysicalUnitV114(code,rows,items){
   if(!rows.some(r=>catalogDistinctParts(r.cor).concat(catalogDistinctParts(r.variacoes)).some(c=>['AZUL','AZUL-ESCURO'].includes(v73Key(c)))))return false;
   expected=['MC-40876-AZUL-ESCURO'];
   instruction='Conferi que os óculos infantis são azul escuro.';
+ }else if(base==='A5070'&&code==='7820181150706'){
+  expected=['A5070-PRETO-ADULTO'];
+  instruction='Conferi um par de luvas adultas pretas. Cada par vale um bipe.';
+ }else if(base==='AY-0235'&&code==='7908677101361'){
+  expected=['AY-0235-AZUL-ESCURO'];
+  instruction='Conferi que o organizador AY-0235 é azul escuro.';
+ }else if(base==='01950'&&code==='2869315019507'){
+  expected=['01950-AZUL'];
+  instruction='Conferi a mochila Dragãozinho na variação Azul indicada no pedido.';
+ }else if(base==='NS-4971'&&code==='7866889949716'){
+  expected=['NS-4971'];
+  instruction='Conferi a versão do tabuleiro educativo com a variação do pedido.';
  }else if(base==='WJ-1734'){
   expected=['WJ-1734'];
   instruction='Conferi a régua de contorno de 12 cm e a cor indicada na etiqueta impressa.';
  }else return false;
  const possible=items.filter(i=>i.read<i.qtd&&(hasSkuPrefix(base,i.sku)||expected.includes(i.sku)));
+ if(base==='AY-0235'||base==='01950'){
+  const requested=possible.find(item=>expected.includes(item.sku));
+  if(!requested)return false;
+  const options=[{sku:requested.sku,title:instruction,source:'pedido-visual'},
+   ...sharedEANOptions(rows).filter(option=>!eanVisualMatch(option,requested)&&eanEligibleMatches(option,possible).length===1)];
+  const matches=possible.filter(item=>options.some(option=>eanVisualMatch(option,item)));
+  openEANReview(code,options,matches,[base]);
+  return true;
+ }
  if(possible.length!==1||!expected.includes(possible[0].sku))return false;
  const item=possible[0];
  if(base==='01946'){
@@ -3715,10 +3799,10 @@ function processEAN(raw){
  const rows=eanMatches(code);
  if(!rows.length){showMessage('⛔ EAN NÃO CADASTRADO — '+code+'. Cadastre a associação no gerenciamento.','danger');logScan('EAN',code,'DESCONHECIDO');signal(false,'EAN não cadastrado');return}
  if(reviewPhysicalUnitV114(code,rows,order.items))return;
- const stripedSock=stripedSockReviewV112(rows,order.items);
- if(stripedSock){
-  const blue=stripedSock.sku==='A8055-AZUL-LISTRADA';
-  openEANReview(code,[{sku:stripedSock.sku,title:blue?'AZUL LISTRADO':'PRETO LISTRADO',source:'pedido-visual'}],[stripedSock],['A8055']);
+ const stripedSocks=stripedSockReviewV112(rows,order.items);
+ if(stripedSocks.length){
+  const options=stripedSocks.map(item=>({sku:item.sku,title:item.sku==='A8055-AZUL-LISTRADA'?'AZUL LISTRADO':'PRETO LISTRADO',source:'pedido-visual'}));
+  openEANReview(code,options,stripedSocks,['A8055']);
   $('eanReviewDescription').textContent='Confira a cor e as listras no meião antes de aprovar. O EAN identifica a família A8055.';
   return;
  }
