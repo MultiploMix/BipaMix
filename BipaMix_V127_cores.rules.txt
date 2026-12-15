@@ -1,0 +1,16 @@
+    match /bipamix_cores/{uid}/listas/{id} {
+      function dono() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      allow read: if dono();
+      allow create: if dono()
+        && id.matches('[a-zA-Z0-9_-]{20,64}')
+        && request.resource.data.keys().hasOnly(['lista','conta','fim','linhas','criado'])
+        && request.resource.data.lista is string
+        && request.resource.data.conta is string
+        && request.resource.data.fim is string
+        && request.resource.data.linhas is list
+        && request.resource.data.linhas.size() > 0
+        && request.resource.data.linhas.size() <= 10000
+        && request.resource.data.criado == request.time;
+    }

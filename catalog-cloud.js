@@ -1,3 +1,5 @@
+import {initializeApp,initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,onAuthStateChanged,signInWithEmailAndPassword,signOut,getFirestore,collection,doc,onSnapshot,writeBatch,serverTimestamp} from './firebase-sdk.js';
+import {connectReports} from './color-cloud.js';
 /* V46 - Firebase Firestore: um documento por associação, sincronização em tempo real.
    Este módulo só é ativado depois que firebase-config.js contém um projeto válido.
    O app não armazena senhas no código e não permite gravar em Firestore sem autenticação. */
@@ -8,15 +10,9 @@ if(!cfg?.apiKey||!cfg?.projectId||!cfg?.authDomain){
 }else{
   emit('configured',{configured:true});
   try{
-    // CDN oficial; mantém a implantação simples para GitHub Pages, sem Node/build.
-    const [{initializeApp},{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut},firestore]=await Promise.all([
-      import('https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js'),
-      import('https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js'),
-      import('https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js')
-    ]);
-    const {getFirestore,collection,doc,onSnapshot,writeBatch,serverTimestamp}=firestore;
     const app=initializeApp(cfg);
-    const auth=getAuth(app),db=getFirestore(app),coll=collection(db,'catalogo_eans');
+    const auth=initializeAuth(app,{persistence:[indexedDBLocalPersistence,browserLocalPersistence]}),db=getFirestore(app),coll=collection(db,'catalogo_eans');
+    connectReports(db,auth,onAuthStateChanged);
     let user=null,unsubscribe=null,snapshot=null,connected=false,writing=false;
     function normalizeRow(row){return {ean:row.ean,sku:row.sku,produto:row.produto||'',cor:row.cor||'',tamanho:row.tamanho||'',variacoes:row.variacoes||'',aleatoria:!!row.aleatoria}}
     function snapshotData(snap){return snap.docs.map(d=>({...d.data(),__cloudId:d.id}))}
