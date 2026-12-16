@@ -27,6 +27,11 @@
    this.onRuntimeError=null;
    this.stats={motor:'ZXing WebAssembly',tentativas:0,tempoCameraMs:0,tempoLeituraMs:0};
   }
+  setPhase(mode){
+   if(this.mode===mode)return;
+   this.mode=mode;this.misses=0;
+   this.detector=new global.BarcodeDetectionAPI.BarcodeDetector({formats:this._formats()});
+  }
   _formats(){
    return this.mode==='order'||this.mode==='list' ? ['qr_code']:
     this.mode==='ean-catalog'?['ean_13','ean_8','upc_a','code_128']:
@@ -81,7 +86,10 @@
    const fill=Math.max(previewW/vw,previewH/vh);
    const shownW=previewW/fill,shownH=previewH/fill;
    let x=0,y=0,w=shownW,h=shownH;
-   if(this.mode==='order'||this.mode==='list'){
+   if(this.mode==='order'){
+    // Inclua a margem do QR sem perder a resolução nativa.
+    w=shownW*.94;h=shownH*.94;x=(vw-w)/2;y=(vh-h)/2;
+   }else if(this.mode==='list'){
     // QR Master conserva a qualidade anterior; nunca reduzir detalhes.
     const side=Math.min(shownW*.98,shownH*.98);
     x=(vw-side)/2;y=(vh-side)/2;w=h=side;
@@ -133,11 +141,14 @@
    try{
     const frame=this._drawFrame();
     if(!frame){this._next(70);return;}
-    let found=await this.detector.detect(frame);
+    const detector=this.detector;
+    let found=await detector.detect(frame);
+    if(detector!==this.detector){this._next(10);return;}
     if(this.stopped||this.paused)return;
     // Reprocesse um recorte por vez, sem aplicar contraste a todo quadro.
-    if(!found.length&&frame===this.detailCanvas&&this.misses>=4&&this.misses%3===1&&this._increaseContrast()){
-     found=await this.detector.detect(frame);
+    if(!found.some(i=>i.rawValue&&(!this.acceptsValue||this.acceptsValue(i.rawValue)))&&frame===this.detailCanvas&&this.misses>=4&&this.misses%3===1&&this._increaseContrast()){
+     found=await detector.detect(frame);
+     if(detector!==this.detector){this._next(10);return;}
      if(this.stopped||this.paused)return;
     }
     this.failures=0;
