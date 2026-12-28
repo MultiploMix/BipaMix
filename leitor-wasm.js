@@ -59,6 +59,16 @@
     v.setAttribute('aria-label','Camera para leitura de codigos');
     v.style.cssText='display:block;width:100%;height:100%;object-fit:cover;background:#050608';
     v.srcObject=this.stream;
+    v.onclick=()=>{
+     this.misses=Math.max(this.misses,4);
+     const track=this.stream?.getVideoTracks?.()[0];
+     const caps=track?.getCapabilities?.();
+     if(caps?.focusMode?.includes('single-shot')&&track?.applyConstraints){
+      track.applyConstraints({advanced:[{focusMode:'single-shot'}]}).then(()=>{
+       if(caps.focusMode.includes('continuous'))setTimeout(()=>track.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{}),650);
+      }).catch(()=>{});
+     }
+    };
     target.replaceChildren(v);
     this.video=v;
     await v.play();
@@ -81,12 +91,15 @@
    const v=this.video;
    if(!v||v.readyState<2||!v.videoWidth||!v.videoHeight)return null;
    const vw=v.videoWidth,vh=v.videoHeight;
-   // A prévia usa object-fit:cover. Descarte as faixas do sensor que estão fora da tela.
    const previewW=v.clientWidth||vw,previewH=v.clientHeight||vh;
-   const fill=Math.max(previewW/vw,previewH/vh);
-   const shownW=previewW/fill,shownH=previewH/fill;
+   const isContain=global.getComputedStyle?.(v).objectFit==='contain';
+   const fill=isContain?Math.min(previewW/vw,previewH/vh):Math.max(previewW/vw,previewH/vh);
+   const shownW=Math.min(vw,previewW/fill),shownH=Math.min(vh,previewH/fill);
    let x=0,y=0,w=shownW,h=shownH;
-   if(this.mode==='order'){
+   const tightCrop=(this.mode==='order'||this.mode==='product')&&this.misses>=5&&this.misses%2===1;
+   if(tightCrop){
+    w=shownW*.58;h=shownH*.58;x=(vw-w)/2;y=(vh-h)/2;
+   }else if(this.mode==='order'){
     // Inclua a margem do QR sem perder a resolução nativa.
     w=shownW*.94;h=shownH*.94;x=(vw-w)/2;y=(vh-h)/2;
    }else if(this.mode==='list'){
@@ -165,8 +178,7 @@
      const distance=dx*dx+dy*dy;
      if(distance<nearest){nearest=distance;code=item;}
     }
-    if(!code)this.misses++;
-    if(!found.length)this.onError?.();
+    if(!code){this.misses++;this.onError?.();}
     if(code){
      this.misses=0;
      this.paused=true; // Impede leitura duplicada antes de fechar ou pausar a camera.
