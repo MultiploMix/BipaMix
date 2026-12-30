@@ -477,7 +477,7 @@ button.finish-quick{background:#243148!important;color:#fff!important;border-rad
     <p class="catalog-note">Se o modelo real não for o pedido, o Bipador bloqueia a conferência. Nunca escolha o modelo do pedido sem conferir a peça na mão.</p>
   </div>
 </section>
-<div id="finalDialog" class="dialog-back hidden" role="dialog" aria-modal="true"><div class="dialog-card"><div class="dialog-head"><h2>Finalizar conferência?</h2><button id="closeFinalX" type="button" class="dialog-close" aria-label="Fechar">✕</button></div><div class="dialog-body"><p id="finalSummary"></p></div><div class="dialog-actions"><button id="saveShare">📲 Salvar e compartilhar no WhatsApp</button><button id="saveOnly" class="secondary">💾 Salvar relatório no celular</button><button id="cancelFinal" class="secondary">Voltar para conferência</button></div></div></div><!-- ZXing WASM experimental; o leitor V33 permanece como alternativa de seguranca. --><script src="./barcode-detector-3.2.2.js"></script><script src="./leitor-wasm.js"></script><script src="./html5-qrcode-2.3.8.min.js"></script><script src="./firebase-config.js"></script><script type="module" src="./catalog-cloud.js"></script><script>
+<div id="finalDialog" class="dialog-back hidden" role="dialog" aria-modal="true"><div class="dialog-card"><div class="dialog-head"><h2>Finalizar conferência?</h2><button id="closeFinalX" type="button" class="dialog-close" aria-label="Fechar">✕</button></div><div class="dialog-body"><p id="finalSummary"></p></div><div class="dialog-actions"><button id="saveShare">📲 Salvar e compartilhar no WhatsApp</button><button id="saveOnly" class="secondary">💾 Salvar relatório no celular</button><button id="cancelFinal" class="secondary">Voltar para conferência</button></div></div></div><!-- ZXing WASM experimental; o leitor V33 permanece como alternativa de seguranca. --><script src="./barcode-detector-3.2.2.js"></script><script src="./leitor-wasm.js"></script><script src="./html5-qrcode-2.3.8.min.js"></script><script type="module" src="./catalog-cloud.js"></script><script>
 const $=id=>document.getElementById(id);let order=null,scanning=null,busy=false;let masterParts=null;const STORE='shopee_history_v46_catalogo_compartilhado_teste';const LIST_STORE='shopee_active_list_v46_catalogo_compartilhado_teste';let listRecords=[],scanEvents=[],expectedOrders=[],errorCount=0,outsideCount=0;const SESSION_STORE='shopee_session_v46_catalogo_compartilhado_teste';let session=null;const norm=s=>String(s||'').normalize('NFC').trim().replace(/\\n/g,' ').replace(/\s+/g,' ').toUpperCase();const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // V39: kits identificados PELO CAMPO SKU da etiqueta, sem catálogo de kits.
 // Suporta +, /, " E " e & para componentes SKU distintos.
@@ -2513,8 +2513,11 @@ function handleEmployeeQR135(raw){
  const action=staffAwaiting135;
  staffAwaiting135='';
  if(!action){alert('Use o botão de produção para iniciar ou encerrar com o QR do colaborador.');return false}
- const m=/^BIPAMIX:FUNC:([A-Z]+)$/i.exec(String(raw||'').trim()),name=m&&staff135[m[1].toUpperCase()];
- if(!name){alert('Leia um QR de colaborador do BipaMix.');return false}
+ const rawBadge=String(raw||'').trim();
+ const m=/^(?:BIPAMIX:FUNC:|BIPAMIX:COLAB:|MM:CRACHA:)([A-ZÀ-ÿ0-9 _-]+?)(?:#[A-Z0-9_-]+)?$/i.exec(rawBadge);
+ const funcKey=m?m[1].trim().toUpperCase():'';
+ const name=m?(staff135[funcKey]||m[1].trim()):'';
+ if(!name){alert('Leia um QR de colaborador da Central MM / BipaMix (ex: BIPAMIX:FUNC:NOME#CODIGO).');return false}
  const state=readProduction135(),p=state.active,now=new Date().toISOString();
  if(action==='start'){
   if(p){alert('Já existe uma atividade aberta.');return false}
@@ -2537,6 +2540,28 @@ function handleEmployeeQR135(raw){
   state.active=null;
   state.records.unshift(record);
   state.pending.push({...record,id:unique135(),tipo:'PRODUCAO',evento:'FIM',atividade:record.id,instante:now});
+  try{
+   const stageNorm=/mont/i.test(record.stage||record.etapa||'')?'MONTAGEM':/lista/i.test(record.stage||record.etapa||'')?'LISTA':'EMBALAGEM';
+   const timerPayload={
+    action:'sync_session',
+    badge_code:rawBadge.toUpperCase(),
+    collaborator_name:name,
+    stage:stageNorm,
+    lot_code:record.lista||record.referencia||'LOTE',
+    lot_label:[record.conta,record.lista||record.referencia].filter(Boolean).join(' · '),
+    marketplace:'BipaMix',
+    account:record.conta||'',
+    orders_count:Number(record.pedidos)||0,
+    units_count:Number(record.unidades)||0,
+    started_at:record.inicio,
+    ended_at:record.fim,
+    duration_sec:Math.max(1,Math.round((Number(record.duracaoMs)||0)/1000)),
+    notes:'Encerrado via QR do crachá no BipaMix V139'
+   };
+   fetch('https://central-mm-estoque.vercel.app/api/expedition-timer',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(timerPayload)
+   }).catch(()=>{});
+  }catch{}
  }
  if(!saveProduction135(state))return false;
  productionNotice135='';
@@ -4685,7 +4710,9 @@ function importMaster(raw){
    if(!setExpected(arr)){persistList();updateMasterStatus();return;}
    updateMasterStatus();return;
   }
-  if(/^MM-LISTA\|/i.test(str)){
+  if(/^MM-(?:LISTA|MONTAR|EMBALAR)\|/i.test(str)){
+   const stageTag=/^MM-MONTAR\|/i.test(str)?'MONTAGEM':/^MM-EMBALAR\|/i.test(str)?'EMBALAGEM':'';
+   if(stageTag&&session){session.stage=stageTag;try{localStorage.setItem(SESSION_STORE,JSON.stringify(session))}catch{}}
    arr=str.split('|').slice(1).filter(Boolean);
   }else{
    data=JSON.parse(str);arr=data.pedidos||data.orders;

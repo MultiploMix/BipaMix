@@ -1,87 +1,236 @@
-import {collection,doc,limit,orderBy,query,onSnapshot,runTransaction,serverTimestamp} from './firebase-sdk.js';
+/* V139 - Sincronização de cores aleatórias e pedidos diretamente no Supabase da Central MM
+   (substitui 100% a coleção bipamix_cores do Firebase Firestore). */
+const SYNC_URL = 'https://central-mm-estoque.vercel.app/api/bipamix/sync';
 
-export function connectReports(db,auth,onAuthStateChanged){
- const el=id=>document.getElementById(id);
- const status=el('colorStatus'), panel=el('colorHistory'), upload=el('colorUpload');
- let uid='',stop,epoch=0,busy=false,failure='',online=false,retry;
- const read=()=>JSON.parse(localStorage.getItem(STORE)||'[]');
- const save=h=>localStorage.setItem(STORE,JSON.stringify(h));
- const lines=h=>randomColorRows(h.report?.pedidos).map(([pedido,sku,cor,n])=>({pedido,sku,cor,qtd:Number(n)}));
- const unbound=h=>!h.owner&&!h.synced&&lines(h).length;
- const pending=h=>h.owner===uid&&!h.synced&&h.colorId;
- const payload=h=>({lista:h.lista||'',conta:h.conta||'',fim:h.date||'',linhas:lines(h)});
- function show(){
-  const all=read(),waiting=all.filter(pending).length;
-  upload.hidden=!uid||!all.some(unbound);
-  el('colorRetry').hidden=!uid;
-  status.textContent=!uid?'Entre em Gerenciar EANs para sincronizar as cores.':(failure||(!navigator.onLine?'Sem internet':busy?'Enviando…':online?'Conectado ao Firebase':'Aguardando o Firebase'))+' · '+waiting+' lista(s) aguardando envio nesta conta.';
-  el('colorShort').textContent=status.textContent;
- }
- function draw(snap){
-  panel.replaceChildren();
-  for(const d of snap.docs){
-   const r=d.data(),box=document.createElement('details'),label=document.createElement('summary');
-   label.textContent=[r.lista,r.conta,r.fim].join(' · ');
-   box.append(label);
-   for(const l of r.linhas||[]){
-    const line=document.createElement('div');
-    line.textContent=[l.pedido,l.sku,l.qtd+' × '+l.cor].join(' · ');
-    box.append(line);
-   }
-   panel.append(box);
+export function connectReports() {
+  const el = (id) => document.getElementById(id);
+  const status = el('colorStatus');
+  const panel = el('colorHistory');
+  const upload = el('colorUpload');
+  const retryBtn = el('colorRetry');
+  const shortEl = el('colorShort');
+  const ownerId = 'central-mm-supabase';
+
+  let busy = false;
+  let failure = '';
+  let online = false;
+  let retryTimer = null;
+
+  const read = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem(STORE) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch {
+      return [];
+    }
+  };
+  const save = (h) => {
+    try {
+      localStorage.setItem(STORE, JSON.stringify(h));
+    } catch {}
+  };
+  const lines = (h) =>
+    typeof randomColorRows === 'function'
+      ? randomColorRows(h.report?.pedidos).map(([pedido, sku, cor, n]) => ({
+          pedido,
+          sku,
+          cor,
+          qtd: Number(n) || 1,
+        }))
+      : [];
+  const needsSync = (h) => !h.synced && lines(h).length > 0;
+
+  function show() {
+    const all = read();
+    const waiting = all.filter(needsSync).length;
+    if (upload) upload.hidden = waiting === 0;
+    if (retryBtn) retryBtn.hidden = false;
+    const msg =
+      (failure ||
+        (!navigator.onLine
+          ? 'Sem internet'
+          : busy
+            ? 'Enviando p/ Central MM…'
+            : online
+              ? 'Conectado ao Supabase (Central MM)'
+              : 'Sincronizando com a Central MM…')) +
+      ' · ' +
+      waiting +
+      ' lista(s) aguardando envio.';
+    if (status) status.textContent = msg;
+    if (shortEl) shortEl.textContent = msg;
   }
-  if(snap.empty&&!snap.metadata.fromCache)panel.textContent='Nenhuma lista sincronizada com cores.';
- }
- async function send(){
-  if(!uid||busy||!navigator.onLine){show();return}
-  const owner=uid,token=epoch;
-  busy=true;failure='';show();
-  try{
-   while(token===epoch&&auth.currentUser?.uid===owner){
-    const h=read().find(pending);
-    if(!h)break;
-    const ref=doc(db,'bipamix_cores',owner,'listas',h.colorId),data=payload(h);
-    await runTransaction(db,async tx=>{
-     const prev=await tx.get(ref);
-     if(prev.exists()){
-      const v=prev.data();
-      if(v.lista!==data.lista||v.conta!==data.conta||v.fim!==data.fim||
-         JSON.stringify(v.linhas.map(({pedido,sku,cor,qtd})=>({pedido,sku,cor,qtd})))!==JSON.stringify(data.linhas))throw Error('Conflito');
-     }else tx.set(ref,{...data,criado:serverTimestamp()});
-    });
-    if(token!==epoch)return;
-    const all=read(),row=all.find(x=>x.colorId===h.colorId&&x.owner===owner);
-    if(row){row.synced=true;save(all)}
-   }
-  }catch(e){
-   if(token!==epoch)return;
-   failure=e.code==='permission-denied'?'Envio sem permissão. Confira as regras do Firestore.':'Não foi possível enviar. Relatório mantido no aparelho.';
-   clearTimeout(retry);
-   retry=setTimeout(send,60000);
-  }finally{if(token===epoch){busy=false;show()}}
- }
- function start(account){
-  stop?.();clearTimeout(retry);epoch++;uid=account?.uid||'';busy=false;failure='';online=false;
-  panel.replaceChildren();show();
-  if(!uid)return;
-  const token=epoch;
-  const q=query(collection(db,'bipamix_cores',uid,'listas'),orderBy('criado','desc'),limit(50));
-  stop=onSnapshot(q,{includeMetadataChanges:true},snap=>{
-   if(token!==epoch)return;
-   online=!snap.metadata.fromCache;draw(snap);show();
-  },()=>{if(token===epoch){online=false;failure='Não foi possível consultar as cores. Verifique as regras do Firebase.';show()}});
-  send();
- }
- upload.onclick=()=>{
-  if(!uid||!confirm('Enviar as listas locais sem conta vinculada para '+auth.currentUser.email+'?'))return;
-  const all=read();
-  for(const h of all)if(unbound(h)){h.colorId??=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');h.owner=uid}
-  save(all);send();
- };
- el('colorRetry').onclick=()=>start(auth.currentUser);
- window.addEventListener('online',()=>start(auth.currentUser));
- window.addEventListener('offline',show);
- window.addEventListener('storage',e=>{if(e.key===STORE)show()});
- window.addEventListener('bipa-saved',send);
- onAuthStateChanged(auth,start);
+
+  function drawEvents(events) {
+    if (!panel) return;
+    panel.replaceChildren();
+    const withRandom = [];
+    for (const ev of events || []) {
+      let items = [];
+      try {
+        items = ev.packed_items_json ? JSON.parse(ev.packed_items_json) : [];
+      } catch {
+        items = [];
+      }
+      const randItems = items.filter((i) => i && (i.is_random || i.chosen_color));
+      if (randItems.length) {
+        withRandom.push({ ev, randItems });
+      }
+    }
+    if (!withRandom.length) {
+      panel.textContent = 'Nenhuma lista com cores aleatórias sincronizada recentemente na Central MM.';
+      return;
+    }
+    for (const { ev, randItems } of withRandom.slice(0, 40)) {
+      const box = document.createElement('details');
+      const label = document.createElement('summary');
+      const dt = ev.packed_at ? new Date(ev.packed_at).toLocaleString('pt-BR') : '';
+      label.textContent = [ev.lot_code || 'Lote', ev.account || 'MM', ev.order_id, dt]
+        .filter(Boolean)
+        .join(' · ');
+      box.append(label);
+      for (const l of randItems) {
+        const line = document.createElement('div');
+        line.textContent = [
+          ev.order_id,
+          l.order_sku || l.chosen_sku || '',
+          (Number(l.qty) || 1) + ' × ' + (l.chosen_color || l.raw_variation || '—'),
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        box.append(line);
+      }
+      panel.append(box);
+    }
+  }
+
+  async function refreshRemote() {
+    if (!navigator.onLine) {
+      online = false;
+      show();
+      return;
+    }
+    try {
+      const res = await fetch(SYNC_URL + '?mode=events', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data?.ok) throw new Error(data?.error || 'Erro ao consultar Central MM');
+      online = true;
+      failure = '';
+      drawEvents(data.events || []);
+    } catch {
+      online = false;
+      failure = 'Não foi possível consultar a Central MM agora.';
+    }
+    show();
+  }
+
+  async function send() {
+    if (busy || !navigator.onLine) {
+      show();
+      return;
+    }
+    busy = true;
+    failure = '';
+    show();
+    try {
+      while (navigator.onLine) {
+        const all = read();
+        const idx = all.findIndex(needsSync);
+        if (idx === -1) break;
+        const h = all[idx];
+        const colorLines = lines(h);
+        // Agrupa as cores escolhidas por pedido para cruzar com a fila de aleatórios da Central MM
+        const byOrder = new Map();
+        for (const l of colorLines) {
+          const oid = String(l.pedido || '').trim();
+          if (!oid) continue;
+          if (!byOrder.has(oid)) byOrder.set(oid, []);
+          byOrder.get(oid).push({
+            order_sku: String(l.sku || '').trim(),
+            raw_variation: 'ALEATORIA',
+            is_random: true,
+            chosen_ean: '',
+            chosen_sku: String(l.sku || '').trim(),
+            chosen_color: String(l.cor || '').trim(),
+            chosen_name: '',
+            qty: Number(l.qtd) || 1,
+          });
+        }
+        const colab = h.nome || h.report?.identificacao?.nome || 'BipaMix';
+        const deviceType = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? 'iphone' : 'android';
+        const ordersPayload = Array.from(byOrder.entries()).map(([orderId, packedItems]) => ({
+          order_id: orderId,
+          lot_code: h.lista || h.report?.identificacao?.lista || '',
+          account: h.conta || h.report?.identificacao?.conta || '',
+          marketplace: h.report?.identificacao?.stage || 'BipaMix',
+          collaborator_name: colab,
+          badge_code: 'BIPAMIX:FUNC:' + String(colab).toUpperCase(),
+          items_count: packedItems.length,
+          units_count: packedItems.reduce((s, i) => s + (Number(i.qty) || 1), 0),
+          status: 'ok',
+          device_type: deviceType,
+          packed_items: packedItems,
+          packed_at: new Date().toISOString(),
+        }));
+
+        if (ordersPayload.length > 0) {
+          const res = await fetch(SYNC_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'order_packed', orders: ordersPayload }),
+          });
+          const j = await res.json().catch(() => ({}));
+          if (!res.ok || !j?.ok) {
+            throw new Error(j?.error || 'HTTP ' + res.status);
+          }
+        }
+        const latest = read();
+        const target = latest.find(
+          (x) => (h.colorId && x.colorId === h.colorId) || (x.id === h.id && x.date === h.date)
+        );
+        if (target) {
+          target.owner = ownerId;
+          target.synced = true;
+          save(latest);
+        } else {
+          break;
+        }
+      }
+      online = true;
+      await refreshRemote();
+    } catch {
+      failure = 'Não foi possível enviar agora. Relatório mantido salvo no aparelho.';
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(send, 45000);
+    } finally {
+      busy = false;
+      show();
+    }
+  }
+
+  if (upload) {
+    upload.onclick = () => {
+      void send();
+    };
+  }
+  if (retryBtn) {
+    retryBtn.onclick = () => {
+      void send();
+      void refreshRemote();
+    };
+  }
+
+  window.addEventListener('online', () => {
+    void send();
+    void refreshRemote();
+  });
+  window.addEventListener('offline', show);
+  window.addEventListener('storage', (e) => {
+    if (e.key === STORE) show();
+  });
+  window.addEventListener('bipa-saved', () => void send());
+
+  void send();
+  void refreshRemote();
 }
