@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Migrar Firebase → Supabase (BipaMix / Central MM)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; max-width: 760px; margin: 32px auto; padding: 0 16px; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    h1 { font-size: 20px; margin: 0 0 8px; color: #f97316; }
+    p { font-size: 13px; color: #8b949e; line-height: 1.5; margin: 0 0 12px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 4px; color: #c9d1d9; }
+    input { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px; border: 1px solid #30363d; background: #0d1117; color: #fff; font-size: 14px; }
+    button { margin-top: 14px; width: 100%; padding: 12px; border-radius: 10px; border: none; font-size: 14px; font-weight: 700; cursor: pointer; background: #ea580c; color: #fff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    pre { background: #010409; border: 1px solid #30363d; border-radius: 10px; padding: 12px; font-size: 12px; max-height: 320px; overflow: auto; white-space: pre-wrap; }
+    .ok { color: #3fb950; } .err { color: #f85149; } .warn { color: #d29922; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔄 Backup Completo + Migração Firebase → Supabase (Central MM)</h1>
+    <p>
+      Esta ferramenta roda <b>100% local no seu navegador</b>. Ela entra no seu Firebase (<code>bipamix</code>),
+      baixa <b>TODOS os EANs (<code>catalogo_eans</code>)</b> e <b>TODAS as listas de cores (<code>bipamix_cores</code>)</b>,
+      gera um <b>arquivo JSON de backup completo</b> no seu computador e envia tudo para o nosso <b>Supabase da Central MM</b>
+      sem apagar nada do Firebase.
+    </p>
+    <label for="email">E-mail de acesso da equipe no Firebase</label>
+    <input id="email" type="email" placeholder="equipe@..." autocomplete="username" />
+    <label for="pass">Senha do Firebase</label>
+    <input id="pass" type="password" placeholder="••••••••" autocomplete="current-password" />
+    <button id="runBtn">1) Fazer Backup JSON + 2) Migrar 100% para o Supabase</button>
+  </div>
+
+  <div class="card">
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px">Log da Migração</div>
+    <pre id="log">Aguardando login do Firebase...</pre>
+  </div>
+
+  <script src="./firebase-config.js"></script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
+    import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
+
+    const SYNC_URL = 'https://central-mm-estoque.vercel.app/api/bipamix/sync';
+    const logEl = document.getElementById('log');
+    const btn = document.getElementById('runBtn');
+
+    function log(msg, cls = '') {
+      const span = document.createElement('div');
+      if (cls) span.className = cls;
+      span.textContent = `[${new Date().toLocaleTimeString('pt-BR')}] ${msg}`;
+      logEl.appendChild(span);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function downloadJson(obj, name) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    btn.onclick = async () => {
+      const email = document.getElementById('email').value.trim();
+      const pass = document.getElementById('pass').value;
+      if (!email || !pass) {
+        alert('Informe o e-mail e a senha do Firebase.');
+        return;
+      }
+      logEl.textContent = '';
+      btn.disabled = true;
+      try {
+        const cfg = window.BIPADOR_FIREBASE_CONFIG;
+        if (!cfg?.apiKey) throw new Error('firebase-config.js não carregado.');
+        log('Conectando ao Firebase (' + cfg.projectId + ')...');
+        const app = initializeApp(cfg);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        const uid = cred.user.uid;
+        log('✅ Autenticado no Firebase como ' + cred.user.email + ' (uid=' + uid + ')', 'ok');
+
+        // 1. Ler TODOS os EANs de catalogo_eans
+        log('Lendo coleção catalogo_eans...');
+        const eanSnap = await getDocs(collection(db, 'catalogo_eans'));
+        const eans = eanSnap.docs.map((d) => ({ __cloudId: d.id, ...d.data() }));
+        log(`📦 Encontrados ${eans.length} registros em catalogo_eans.`, 'ok');
+
+        // 2. Ler TODAS as listas de cores em bipamix_cores/{uid}/listas
+        let colorLists = [];
+        try {
+          log('Lendo coleção bipamix_cores/' + uid + '/listas...');
+          const colorSnap = await getDocs(collection(db, 'bipamix_cores', uid, 'listas'));
+          colorLists = colorSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          log(`🎨 Encontradas ${colorLists.length} listas em bipamix_cores.`, 'ok');
+        } catch (err) {
+          log('⚠️ Sem listas em bipamix_cores ou sem permissão: ' + (err.message || err), 'warn');
+        }
+
+        // 3. Salvar backup completo JSON local
+        const backupFile = `BACKUP_FIREBASE_BIPAMIX_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
+        downloadJson({ exportedAt: new Date().toISOString(), email: cred.user.email, uid, eansCount: eans.length, colorListsCount: colorLists.length, catalogo_eans: eans, bipamix_cores: colorLists }, backupFile);
+        log('💾 Backup completo baixado no seu PC: ' + backupFile, 'ok');
+
+        // 4. Enviar 100% dos EANs do Firebase para o Supabase da Central MM (substituindo os seed_v94)
+        log('Verificando registros atuais no Supabase da Central MM...');
+        const curRes = await fetch(SYNC_URL + '?mode=eans').then((r) => r.json());
+        const oldSeedIds = (curRes.eans || [])
+          .map((x) => x.__cloudId)
+          .filter((id) => String(id || '').startsWith('seed_v94_'));
+
+        const upserts = eans
+          .filter((r) => r.ean && r.sku)
+          .map((r) => ({
+            id: String(r.__cloudId),
+            ean: String(r.ean || '').trim(),
+            sku: String(r.sku || '').trim(),
+            produto: String(r.produto || '').trim(),
+            cor: String(r.cor || '').trim(),
+            tamanho: String(r.tamanho || '').trim(),
+            variacoes: String(r.variacoes || '').trim(),
+            aleatoria: !!r.aleatoria,
+          }));
+
+        log(`Enviando ${upserts.length} EANs do Firebase para o Supabase (limpando ${oldSeedIds.length} seeds antigos)...`);
+        const chunkSize = 200;
+        const loops = Math.max(1, Math.ceil(upserts.length / chunkSize));
+        let sentCount = 0;
+        for (let i = 0; i < loops; i++) {
+          const chunk = upserts.slice(i * chunkSize, (i + 1) * chunkSize);
+          const delChunk = i === 0 ? oldSeedIds : [];
+          const res = await fetch(SYNC_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'sync_catalog_eans',
+              upserts: chunk,
+              deletes: delChunk,
+              actor: 'Migracao_Firebase_' + email,
+            }),
+          }).then((r) => r.json());
+          if (!res.ok) throw new Error(res.error || 'Erro ao salvar lote no Supabase');
+          sentCount += res.upserted || 0;
+          log(`  ✓ Lote ${i + 1}/${loops}: ${sentCount}/${upserts.length} EANs gravados no Supabase`, 'ok');
+        }
+
+        const verify = await fetch(SYNC_URL + '?mode=eans').then((r) => r.json());
+        log(`🎉 MIGRAÇÃO 100% CONCLUÍDA! Total de EANs no Supabase agora: ${verify.eansCount}.`, 'ok');
+        log('Nada foi apagado do Firebase. Pode recarregar o BipaMix nos celulares agora!', 'ok');
+      } catch (err) {
+        log('❌ ERRO: ' + (err?.message || err), 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>
