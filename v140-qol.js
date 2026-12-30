@@ -196,6 +196,34 @@
     });
     void requestWakeLock();
 
+    // Android / Tablet PWA native install prompt
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById('bmInstallBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn) installBtn.classList.remove('hidden');
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      if (installBtn) installBtn.classList.add('hidden');
+    });
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice.catch(() => {});
+        deferredInstallPrompt = null;
+        installBtn.classList.add('hidden');
+      });
+    }
+
+    // No Tablet (>= 768px), abre o painel lateral automaticamente para visão lado a lado
+    if (window.innerWidth >= 768) {
+      const adv = document.getElementById('advancedPanel');
+      if (adv) adv.open = true;
+    }
+
     updateLiveWidgets();
     setInterval(updateLiveWidgets, 1000);
   }

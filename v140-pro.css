@@ -875,3 +875,96 @@ button.finish-quick:hover:not(:disabled) {
 #scanVisual .detail {
   color: var(--bm-text-2) !important;
 }
+
+/* ============ INSTALL PWA BUTTON (ANDROID / TABLET) ============ */
+.bm-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  min-height: 34px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background: var(--bm-accent) !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  width: auto !important;
+  white-space: nowrap;
+}
+
+.bm-install-btn.hidden {
+  display: none !important;
+}
+
+/* ============ ANDROID TABLET & WIDE SCREEN SPLIT-VIEW (>= 768px) ============ */
+@media (min-width: 768px) {
+  .brand-head {
+    max-width: 1140px !important;
+  }
+
+  main {
+    max-width: 1140px !important;
+    padding: 18px 20px 56px !important;
+  }
+
+  /* Tela inicial no Tablet: Produção & Identificação lado a lado */
+  main:has(#identification:not(.hidden)) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  main:has(#identification:not(.hidden)) > #workspace {
+    display: none !important;
+  }
+
+  /* Bancada ativa no Tablet: Split-View 2 colunas (Bipagem à esquerda, Lista & Painel à direita) */
+  #workspace:not(.hidden) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  #workspace > #quickStatus,
+  #workspace > .bm-lot-bar,
+  #workspace > #masterTop {
+    grid-column: 1 / -1;
+  }
+
+  #workspace > #operatorCard {
+    grid-column: 1;
+    grid-row: 4 / span 3;
+    position: sticky;
+    top: 70px;
+    padding: 22px !important;
+  }
+
+  #workspace > .recent-card {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  #workspace > #advancedPanel {
+    grid-column: 2;
+    grid-row: 5;
+  }
+
+  button.primary-scan {
+    min-height: 76px !important;
+    font-size: 20px !important;
+  }
+
+  #operatorCard #nextOrder:not(.hidden) {
+    min-height: 72px !important;
+    font-size: 19px !important;
+  }
+
+  .metric strong {
+    font-size: 32px !important;
+  }
+}
+

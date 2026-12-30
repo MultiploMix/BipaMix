@@ -1,1 +1,25 @@
-{"name":"Bipador Universal","short_name":"Bipador","start_url":"./index.html","display":"standalone","background_color":"#f5f6f8","theme_color":"#ee4d2d","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "BipaMix Pro · Central MM",
+  "short_name": "BipaMix",
+  "description": "Conferência de pedidos e expedição por câmera e leitor Bluetooth integrada ao Supabase da Central MM.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "icons": [
+    {
+      "src": "logo-multiplo-mix.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
