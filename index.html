@@ -299,15 +299,17 @@ button.finish-quick{background:#243148!important;color:#fff!important;border-rad
  .dialog-body{overflow-y:auto;min-height:0;flex:1 1 auto;margin:0 0 10px}
  .dialog-actions{flex:none}
  #scanVisual .result{max-height:82dvh;overflow:auto}
- </style><link rel="stylesheet" href="./v140-pro.css"></head><body><div id="scanVisual" class="hidden" role="status" aria-live="assertive"><div class="result"><div class="symbol" id="scanSymbol"></div><div class="status" id="scanStatus"></div><div class="detail" id="scanDetail"></div></div></div><header><div class="brand-head"><div class="bm-brand-left"><img src="logo-multiplo-mix.png" alt="Logo Múltiplo Mix Importados"><div style="min-width:0"><div class="bm-brand-title">BipaMix <span class="app-version">V141</span></div><small class="bm-brand-sub">Expedição · Android Tablet &amp; iOS</small></div></div><div class="bm-header-actions"><button id="bmInstallBtn" class="bm-install-btn hidden" type="button">Instalar App</button><button id="bmSyncPill" class="bm-sync-pill" type="button" title="Sincronizar catálogo Supabase"><span class="bm-dot"></span><span id="bmSyncText">Supabase</span></button><button id="bmHapticToggle" class="bm-icon-btn is-active" type="button" aria-label="Alternar vibração" title="Vibração ativa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M2 8v8"/><path d="M22 8v8"/></svg></button><button id="bmThemeToggle" class="bm-icon-btn" type="button" aria-label="Alternar tema" title="Modo claro"></button></div></div></header><main><section id="productionCard" class="card">
-<h2><span>Produção &amp; Crachá</span><span id="bmLiveTimer" class="bm-live-timer hidden"></span></h2><div id="productionFields"><div><label for="productionStage">Etapa</label>
+ </style><link rel="stylesheet" href="./v140-pro.css"></head><body><div id="scanVisual" class="hidden" role="status" aria-live="assertive"><div class="result"><div class="symbol" id="scanSymbol"></div><div class="status" id="scanStatus"></div><div class="detail" id="scanDetail"></div></div></div><header><div class="brand-head"><div class="bm-brand-left"><img src="logo-multiplo-mix.png" alt="Logo Múltiplo Mix Importados"><div style="min-width:0"><div class="bm-brand-title">BipaMix <span class="app-version">V143</span></div><small class="bm-brand-sub">Expedição · Crachá + QR Automático</small></div></div><div class="bm-header-actions"><button id="bmInstallBtn" class="bm-install-btn hidden" type="button">Instalar App</button><button id="bmSyncPill" class="bm-sync-pill" type="button" title="Sincronizar catálogo Supabase"><span class="bm-dot"></span><span id="bmSyncText">Supabase</span></button><button id="bmHapticToggle" class="bm-icon-btn is-active" type="button" aria-label="Alternar vibração" title="Vibração ativa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M2 8v8"/><path d="M22 8v8"/></svg></button><button id="bmThemeToggle" class="bm-icon-btn" type="button" aria-label="Alternar tema" title="Modo claro"></button></div></div></header><main><section id="productionCard" class="card">
+<h2><span>Expedição · Crachá &amp; QR</span><span id="bmLiveTimer" class="bm-live-timer hidden"></span></h2>
+<div id="productionFields" class="hidden"><div><label for="productionStage">Etapa (automática pelo QR)</label>
 <select id="productionStage"><option value="embalagem">Embalagem</option><option value="mesa">Montagem de mesa</option><option value="listagem">Listagem (opcional)</option></select></div>
 <div><label for="productionReference">Mesa ou referência (opcional)</label><input id="productionReference" maxlength="100" placeholder="Ex. Mesa 1"></div></div>
 <p id="productionStatus" role="status"></p><p id="productionWarning" class="notice hidden" role="alert"></p>
 <button id="productionScan" type="button">Bipar QR do Colaborador</button>
+<button id="productionScanNextQr" class="secondary hidden" type="button" style="margin-top:8px">Bipar QR da Lista / Montagem / Embalagem</button>
 <details><summary>Registros de produção</summary><p id="productionHistory" class="fine"></p><p id="productionSync" class="fine"></p>
-<button id="productionExport" class="secondary" type="button">Salvar relatório de produção</button><label for="productionConnection">Conexão privada do Drive</label><input id="productionConnection" type="password" autocomplete="off" placeholder="Endereço de conexão"><button id="productionConnect" type="button" class="secondary">Conectar e sincronizar</button></details>
-</section><section class="card" id="identification"><h2>Iniciar conferência</h2><p class="form-sub">Selecione a conta, informe operador e lista para abrir a bancada.</p><form id="identForm"><label class="form-label" for="operatorName">Operador</label><input autocomplete="name" id="operatorName" maxlength="100" placeholder="Nome do colaborador" required=""/><label class="form-label">Data e hora automáticas</label><div aria-live="polite" class="notice date-readonly" id="automaticDateTime"></div><label class="form-label" for="accountName">Conta</label><div class="bm-account-chips" role="group" aria-label="Atalhos de conta"><button type="button" class="bm-chip" data-account="MM">MM</button><button type="button" class="bm-chip" data-account="AC">AC</button><button type="button" class="bm-chip" data-account="MP">MP</button><button type="button" class="bm-chip" data-account="RF">RF</button><button type="button" class="bm-chip" data-account="MU">MU</button></div><input id="accountName" list="accounts" maxlength="100" placeholder="Selecione acima ou digite a conta" required=""/><datalist id="accounts"></datalist><label class="form-label" for="listName">Lista / Lote</label><input id="listName" maxlength="120" placeholder="Identificação da lista" required=""/><button type="submit">Abrir Bancada de Conferência</button></form><button class="secondary" id="openCatalogBefore" type="button">Gerenciar Catálogo de EANs (Supabase)</button></section><dialog id="manualDialog"><form id="manualForm">
+<button id="productionExport" class="secondary" type="button">Salvar relatório de produção</button><label for="productionConnection">Conexão privada do Drive (opcional / legado)</label><input id="productionConnection" type="password" autocomplete="off" placeholder="Endereço de conexão"><button id="productionConnect" type="button" class="secondary">Conectar e sincronizar</button></details>
+</section><section class="card" id="identification"><details id="manualStartDetails"><summary style="cursor:pointer;font-weight:700;padding:4px 0">Iniciar conferência manualmente (só se não tiver QR)</summary><p class="form-sub" style="margin-top:10px">No uso normal, basta bipar o <strong>QR do Colaborador</strong> acima e depois o <strong>QR da Lista, Montagem ou Embalagem</strong> — conta, etapa e lista são preenchidas sozinhas.</p><form id="identForm"><label class="form-label" for="operatorName">Operador</label><input autocomplete="name" id="operatorName" maxlength="100" placeholder="Nome do colaborador" required=""/><label class="form-label">Data e hora automáticas</label><div aria-live="polite" class="notice date-readonly" id="automaticDateTime"></div><label class="form-label" for="accountName">Conta</label><div class="bm-account-chips" role="group" aria-label="Atalhos de conta"><button type="button" class="bm-chip" data-account="MM">MM</button><button type="button" class="bm-chip" data-account="AC">AC</button><button type="button" class="bm-chip" data-account="MP">MP</button><button type="button" class="bm-chip" data-account="RF">RF</button><button type="button" class="bm-chip" data-account="MU">MU</button></div><input id="accountName" list="accounts" maxlength="100" placeholder="Selecione acima ou digite a conta" required=""/><datalist id="accounts"></datalist><label class="form-label" for="listName">Lista / Lote</label><input id="listName" maxlength="120" placeholder="Identificação da lista" required=""/><button type="submit">Abrir Bancada de Conferência</button></form></details><button class="secondary" id="openCatalogBefore" type="button" style="margin-top:12px">Gerenciar Catálogo de EANs (Supabase)</button></section><dialog id="manualDialog"><form id="manualForm">
 <h2>Montado manualmente</h2><strong id="manualId"></strong>
 <div id="manualItems"></div>
 <label>Quem montou<input id="manualWho" maxlength="90" required></label>
@@ -2477,25 +2479,61 @@ function productionReportHTML135(p){
  const text=productionReportText135(p);
  return text?'<h2>Produção</h2><p style="white-space:pre-wrap">'+escapeHtml(text.trim())+'</p>':'';
 }
-let staffAwaiting135='',productionSending135=false,productionNotice135='';
+let staffAwaiting135='',awaitingNextQr143=false,productionSending135=false,productionNotice135='';
+function syncLiveTimer143(liveAction,job,extra={}){
+ try{
+  if(!job||!job.nome)return;
+  const stageRaw=String(extra.stage||job.stage||job.etapa||'EMBALAGEM');
+  const stageNorm=/mont|mesa/i.test(stageRaw)?'MONTAGEM':/lista/i.test(stageRaw)?'LISTA':'EMBALAGEM';
+  const conta=String(extra.conta??job.conta??'').trim().toUpperCase();
+  const lista=String(extra.lista??job.lista??job.referencia??'').trim();
+  const mkt=String(extra.marketplace||job.marketplace||'BipaMix').trim();
+  const lotCode=lista||(job.aguardandoQr?'AGUARDANDO QR':'LOTE');
+  const lotLabel=extra.lot_label||(job.aguardandoQr?'Aguardando QR (Lista / Montagem / Embalagem)':[mkt!=='BipaMix'?mkt:'',conta,lista].filter(Boolean).join(' · ')||lotCode);
+  const payload={
+   action:liveAction,
+   badge_code:String(job.badgeCode||('BIPAMIX:FUNC:'+(job.funcionario||job.nome))).toUpperCase(),
+   collaborator_name:job.nome,
+   stage:stageNorm,
+   lot_code:lotCode,
+   lot_label:lotLabel,
+   marketplace:mkt,
+   account:conta,
+   orders_count:Number(extra.orders_count??job.pedidos??0)||0,
+   units_count:Number(extra.units_count??job.unidades??0)||0,
+   started_at:job.inicio||new Date().toISOString(),
+   ...(extra.ended_at?{ended_at:extra.ended_at}:{}),
+   ...(extra.duration_sec?{duration_sec:extra.duration_sec}:{}),
+   notes:extra.notes||'Tempo real via BipaMix V143'
+  };
+  fetch('https://central-mm-estoque.vercel.app/api/expedition-timer',{
+   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+  }).catch(()=>{});
+ }catch{}
+}
 function refreshProduction135(){
  const data=readProduction135(),p=data.active;
- $('productionFields').classList.toggle('hidden',!!p||!!session);
+ $('productionFields').classList.add('hidden');
  $('productionStage').disabled=!!p||!!session;
  $('productionReference').disabled=!!p||!!session;
- if(p)$('productionStage').value=p.stage;
- $('productionScan').textContent=p?'▣ Bipar QR para encerrar':'▣ Bipar QR do colaborador';
- $('productionStatus').textContent=p?p.nome+' · '+p.etapa+' · '+duration135(Date.now()-Date.parse(p.inicio))+' · Início '+date135(p.inicio):
-  'Selecione a etapa e bipe o QR do colaborador.';
+ if(p&&stages135[p.stage])$('productionStage').value=p.stage;
+ const nextQrBtn=$('productionScanNextQr');
+ if(nextQrBtn)nextQrBtn.classList.toggle('hidden',!(p&&p.aguardandoQr&&!session));
+ $('productionScan').textContent=p?'▣ Bipar Crachá para Encerrar':'▣ Bipar QR do Colaborador';
+ $('productionStatus').textContent=p
+  ?(p.aguardandoQr
+    ?(p.nome+' · Aguardando próximo QR (Lista, Montagem ou Embalagem) · '+duration135(Date.now()-Date.parse(p.inicio)))
+    :(p.nome+' · '+p.etapa+(p.conta?' · '+p.conta:'')+(p.lista?' · '+p.lista:'')+' · '+duration135(Date.now()-Date.parse(p.inicio))+' · Início '+date135(p.inicio)))
+  :'Bipe o QR do colaborador para começar — depois bipe o QR da Lista, Montagem ou Embalagem.';
  const overdue=p&&Date.now()-Date.parse(p.inicio)>=reminderMs135;
  $('productionWarning').textContent=overdue?'⚠ Atividade aberta há mais de 45 minutos. Lembre-se de bipar seu QR ao terminar.':'';
  $('productionWarning').classList.toggle('hidden',!overdue);
- $('productionSync').textContent=productionNotice135||(!localStorage.getItem(driveKey)?'Drive ainda não conectado · ':'Produção · ')+'Registros aguardando envio: '+data.pending.length;
+ $('productionSync').textContent=productionNotice135||'Central MM (Supabase) · Tempo real ativo';
  $('productionHistory').textContent=data.records.length+' atividade(s) encerrada(s) neste aparelho';
- $('identification').style.display=!session&&p&&p.stage!=='embalagem'?'none':'';
+ $('identification').style.display=!session&&p&&!p.aguardandoQr&&p.stage==='listagem'?'none':'';
  if(!session){
   $('operatorName').readOnly=false;
-  if(p?.stage==='embalagem'&&!$('operatorName').value)$('operatorName').value=p.nome;
+  if(p&&!$('operatorName').value)$('operatorName').value=p.nome;
  }
 }
 function beginEmployeeScan135(action){
@@ -2505,69 +2543,64 @@ function beginEmployeeScan135(action){
 $('productionScan').onclick=()=>{
  const p=readProduction135().active;
  if(p&&order){alert('Conclua ou descarte o pedido aberto antes de encerrar a atividade.');return}
- if(p?.stage==='embalagem'&&session?.productionId===p.id&&listRecords.length){openFinal();return}
+ if(p&&(p.stage==='embalagem'||p.stage==='mesa')&&session?.productionId===p.id&&listRecords.length){openFinal();return}
  if(!p&&session){alert('Finalize a lista atual antes de iniciar outra atividade.');return}
  beginEmployeeScan135(p?'end':'start');
 };
+if($('productionScanNextQr'))$('productionScanNextQr').onclick=()=>{staffAwaiting135='';awaitingNextQr143=true;void scan('list')};
 function handleEmployeeQR135(raw){
- const action=staffAwaiting135;
+ const action=staffAwaiting135||(readProduction135().active?'end':'start');
  staffAwaiting135='';
- if(!action){alert('Use o botão de produção para iniciar ou encerrar com o QR do colaborador.');return false}
  const rawBadge=String(raw||'').trim();
- const m=/^(?:BIPAMIX:FUNC:|BIPAMIX:COLAB:|MM:CRACHA:)([A-ZÀ-ÿ0-9 _-]+?)(?:#[A-Z0-9_-]+)?$/i.exec(rawBadge);
+ const m=/^(?:BIPAMIX:FUNC:|BIPAMIX:COLAB:|MM:CRACHA:|CRACHA:|COLAB:|FUNC:)([A-ZÀ-ÿ0-9 _-]+?)(?:#[A-Z0-9_-]+)?$/i.exec(rawBadge);
  const funcKey=m?m[1].trim().toUpperCase():'';
  const name=m?(staff135[funcKey]||m[1].trim()):'';
  if(!name){alert('Leia um QR de colaborador da Central MM / BipaMix (ex: BIPAMIX:FUNC:NOME#CODIGO).');return false}
  const state=readProduction135(),p=state.active,now=new Date().toISOString();
  if(action==='start'){
-  if(p){alert('Já existe uma atividade aberta.');return false}
+  if(p){alert('Já existe uma atividade aberta para '+p.nome+'. Bipe o crachá dela para encerrar primeiro.');return false}
   if(session){alert('Finalize a lista atual primeiro.');return false}
-  const stage=$('productionStage').value;
-  if(!stages135[stage])return false;
   const id=unique135();
-  const job={id,funcionario:m[1].toUpperCase(),nome:name,stage,etapa:stages135[stage],
-   referencia:$('productionReference').value.trim(),inicio:now,conta:'',lista:''};
+  const job={id,funcionario:funcKey,badgeCode:rawBadge.toUpperCase(),nome:name,stage:'embalagem',etapa:'Aguardando QR',
+   referencia:'',inicio:now,conta:'',lista:'',marketplace:'BipaMix',aguardandoQr:true};
   state.active=job;
-  state.pending.push({id:unique135(),tipo:'PRODUCAO',evento:'INICIO',atividade:id,instante:now,...{nome:name,funcionario:job.funcionario,etapa:job.etapa,referencia:job.referencia,inicio:now}});
+  state.pending.push({id:unique135(),tipo:'PRODUCAO',evento:'INICIO',atividade:id,instante:now,nome:name,funcionario:job.funcionario,etapa:job.etapa,referencia:'',inicio:now});
+  if(!saveProduction135(state))return false;
+  awaitingNextQr143=true;
+  productionNotice135='';
+  refreshProduction135();
+  syncLiveTimer143('start_live',job,{stage:'EMBALAGEM',lot_label:'Aguardando QR (Lista / Montagem / Embalagem)'});
+  showScanVisual('ok','Olá, '+name+'!','Agora bipe o QR da Lista, Montagem ou Embalagem.');
+  if(!window.BipaMixNative){
+   setTimeout(()=>{if(awaitingNextQr143&&!session)void scan('list')},750);
+  }
+  return 'next-qr';
  }else{
   if(!p){alert('Nenhuma atividade aberta.');return false}
-  if(name!==p.nome){alert('A atividade é de '+p.nome+'. Bipe o QR desse colaborador para encerrar.');return false}
+  if(norm(name)!==norm(p.nome)){alert('A atividade é de '+p.nome+'. Bipe o QR desse colaborador para encerrar.');return false}
   if(order){alert('Conclua ou descarte o pedido aberto.');return false}
   const linked=session?.productionId===p.id;
+  const finalOrders=linked?(p.pedidos||0)+listRecords.length:(p.pedidos||0);
+  const finalUnits=linked?(p.unidades||0)+listRecords.reduce((sum,r)=>sum+r.items.reduce((n,i)=>n+i.qtd,0),0):(p.unidades||0);
   const record={...p,conta:linked?session.conta:p.conta,lista:linked?session.lista:p.lista,
    fim:now,duracaoMs:Math.max(0,Date.parse(now)-Date.parse(p.inicio)),
-   pedidos:linked?(p.pedidos||0)+listRecords.length:p.pedidos??null,unidades:linked?(p.unidades||0)+listRecords.reduce((sum,r)=>sum+r.items.reduce((n,i)=>n+i.qtd,0),0):p.unidades??null};
+   pedidos:finalOrders,unidades:finalUnits,aguardandoQr:false};
   state.active=null;
+  awaitingNextQr143=false;
   state.records.unshift(record);
   state.pending.push({...record,id:unique135(),tipo:'PRODUCAO',evento:'FIM',atividade:record.id,instante:now});
-  try{
-   const stageNorm=/mont/i.test(record.stage||record.etapa||'')?'MONTAGEM':/lista/i.test(record.stage||record.etapa||'')?'LISTA':'EMBALAGEM';
-   const timerPayload={
-    action:'sync_session',
-    badge_code:rawBadge.toUpperCase(),
-    collaborator_name:name,
-    stage:stageNorm,
-    lot_code:record.lista||record.referencia||'LOTE',
-    lot_label:[record.conta,record.lista||record.referencia].filter(Boolean).join(' · '),
-    marketplace:'BipaMix',
-    account:record.conta||'',
-    orders_count:Number(record.pedidos)||0,
-    units_count:Number(record.unidades)||0,
-    started_at:record.inicio,
-    ended_at:record.fim,
-    duration_sec:Math.max(1,Math.round((Number(record.duracaoMs)||0)/1000)),
-    notes:'Encerrado via QR do crachá no BipaMix V139'
-   };
-   fetch('https://central-mm-estoque.vercel.app/api/expedition-timer',{
-    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(timerPayload)
-   }).catch(()=>{});
-  }catch{}
+  syncLiveTimer143('finish_live',record,{
+   orders_count:finalOrders,units_count:finalUnits,ended_at:now,
+   duration_sec:Math.max(1,Math.round((Number(record.duracaoMs)||0)/1000)),
+   notes:'Encerrado via QR do crachá no BipaMix V143'
+  });
+  if(!saveProduction135(state))return false;
+  productionNotice135='';
+  refreshProduction135();void sendProduction135();
+  showScanVisual('ok','Atividade encerrada!',name+' · '+duration135(record.duracaoMs));
+  if(action==='finish-list')openFinal(true);
+  return true;
  }
- if(!saveProduction135(state))return false;
- productionNotice135='';
- refreshProduction135();void sendProduction135();
- if(action==='finish-list')openFinal(true);
- return true;
 }
 function requireProduction135(){
  if(!session?.productionId)return true; // compatibilidade com listas iniciadas antes da V135
@@ -4678,13 +4711,73 @@ function updateMasterStatus(){
  $('scanNextMaster').onclick=()=>{staffAwaiting135='';scan('list')};
  $('cancelMaster').onclick=()=>{if(confirm('Descartar partes do QR mestre ainda não concluídas?')){masterParts=null;persistList();updateMasterStatus()}};
 }
+function autoOpenSessionFromQr143(meta){
+ const state=readProduction135();
+ const p=state.active;
+ const stageCode=meta.stage==='LISTA'?'listagem':meta.stage==='MONTAGEM'?'mesa':'embalagem';
+ const stageLabel=meta.stage==='LISTA'?'Listagem':meta.stage==='MONTAGEM'?'Montagem de mesa':'Embalagem';
+ const conta=(meta.conta||'GERAL').toUpperCase();
+ const lista=meta.lista||('Lote '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+ const mkt=meta.marketplace||'BipaMix';
+ awaitingNextQr143=false;
+ if(p){
+  p.stage=stageCode;
+  p.etapa=stageLabel;
+  p.conta=conta;
+  p.lista=lista;
+  p.marketplace=mkt;
+  p.aguardandoQr=false;
+  if(meta.ordersCount)p.pedidos=meta.ordersCount;
+  if(meta.unitsCount)p.unidades=meta.unitsCount;
+  saveProduction135(state);
+  syncLiveTimer143('update_live',p,{
+   stage:meta.stage||'EMBALAGEM',
+   conta,lista,marketplace:mkt,
+   orders_count:meta.ordersCount||0,
+   units_count:meta.unitsCount||0,
+   lot_label:[stageLabel,mkt!=='BipaMix'?mkt:'',conta,lista].filter(Boolean).join(' · ')
+  });
+ }
+ if(meta.stage==='LISTA'){
+  refreshProduction135();
+  showScanVisual('ok','Listagem iniciada!',(p?p.nome+' · ':'')+conta+' · '+lista);
+  return 'lista-started';
+ }
+ if(!session){
+  const nome=p?p.nome:($('operatorName').value.trim()||'Operador');
+  saveSession({nome,dataHora:nowLocal(),conta,lista,stage:meta.stage||'EMBALAGEM',...(p?{productionId:p.id}:{})});
+  listRecords=[];scanEvents=[];expectedOrders=[];masterParts=null;errorCount=0;outsideCount=0;order=null;
+  persistList();render();window.scrollTo(0,0);
+ }else{
+  session.stage=meta.stage||session.stage||'EMBALAGEM';
+  if(meta.conta)session.conta=conta;
+  if(meta.lista)session.lista=lista;
+  try{localStorage.setItem(SESSION_STORE,JSON.stringify(session))}catch{}
+  renderSession();
+ }
+ refreshProduction135();
+ return 'workbench-ready';
+}
 function importMaster(raw){
- if(staffAwaiting135||/^BIPAMIX:FUNC:/i.test(String(raw||''))){handleEmployeeQR135(raw);return}
+ const rawStr=String(raw||'').trim();
+ if(staffAwaiting135||/^(?:BIPAMIX:FUNC:|BIPAMIX:COLAB:|MM:CRACHA:)/i.test(rawStr)){return handleEmployeeQR135(rawStr)}
  if(!requireProduction135())return;
- setContext131('MASTER',raw);
+ setContext131('MASTER',rawStr);
  try{
   let data,arr;
-  const str=String(raw||'').trim();
+  const str=rawStr;
+  // 1) QR Compacto de Lista de Separação: MM:LISTA:<lot_code>|<platform>|<account>|<orders>|<units>[|<list_num>|<datetime>]
+  if(/^MM:LISTA:/i.test(str)){
+   const parts=str.replace(/^MM:LISTA:/i,'').split('|').map(x=>x.trim());
+   const lotCode=(parts[0]||'LOTE').toUpperCase();
+   const marketplace=parts[1]||'Shopee';
+   const conta=(parts[2]||'MM').toUpperCase();
+   const ordersCount=Math.max(0,parseInt(parts[3]||'0',10)||0);
+   const unitsCount=Math.max(0,parseInt(parts[4]||'0',10)||0);
+   const listNum=parts[5]||lotCode;
+   autoOpenSessionFromQr143({stage:'LISTA',conta,lista:listNum.startsWith('Lista')?listNum:('Lista '+listNum),marketplace,ordersCount,unitsCount});
+   return 'lista-started';
+  }
   if(/^MM-LISTA2\|/i.test(str)){
    const incoming=parseMasterPart(str);
    if(masterParts&&(masterParts.batch!==incoming.batch||masterParts.total!==incoming.total)){
@@ -4707,21 +4800,37 @@ function importMaster(raw){
     arr.push(...masterParts.parts[i]);
    }
    if(new Set(arr).size!==arr.length)throw Error('IDs repetidos entre as partes; a lista não foi importada.');
+   autoOpenSessionFromQr143({stage:'EMBALAGEM',conta:session?.conta||'GERAL',lista:session?.lista||('Lote '+incoming.batch),ordersCount:arr.length,unitsCount:arr.length});
    if(!setExpected(arr)){persistList();updateMasterStatus();return;}
-   updateMasterStatus();return;
+   updateMasterStatus();return 'workbench-ready';
   }
   if(/^MM-(?:LISTA|MONTAR|EMBALAR)\|/i.test(str)){
-   const stageTag=/^MM-MONTAR\|/i.test(str)?'MONTAGEM':/^MM-EMBALAR\|/i.test(str)?'EMBALAGEM':'';
-   if(stageTag&&session){session.stage=stageTag;try{localStorage.setItem(SESSION_STORE,JSON.stringify(session))}catch{}}
-   arr=str.split('|').slice(1).filter(Boolean);
+   const stageTag=/^MM-MONTAR\|/i.test(str)?'MONTAGEM':'EMBALAGEM';
+   const rawParts=str.split('|').slice(1).map(x=>x.trim()).filter(Boolean);
+   let conta='',lista='',marketplace='BipaMix';
+   arr=[];
+   for(const part of rawParts){
+    if(/^META:/i.test(part)){
+     for(const kv of part.slice(5).split(';')){
+      const [k,v]=kv.split('=');
+      if(!k||!v)continue;
+      const kl=k.trim().toLowerCase();
+      if(kl==='conta'||kl==='c')conta=v.trim().toUpperCase();
+      else if(kl==='lista'||kl==='l')lista='Lista '+v.trim().replace(/^lista\s*/i,'');
+      else if(kl==='plat'||kl==='p')marketplace=v.trim();
+     }
+    }else{arr.push(part)}
+   }
+   autoOpenSessionFromQr143({stage:stageTag,conta:conta||session?.conta||'GERAL',lista:lista||session?.lista||('Lote '+arr.length+' ped.'),marketplace,ordersCount:arr.length,unitsCount:arr.length});
   }else{
    data=JSON.parse(str);arr=data.pedidos||data.orders;
    if(data.tipo&&data.tipo!=='MM-LISTA')throw Error('O QR não é do tipo MM-LISTA.');
-   if(data.conta&&session&&norm(data.conta)!==norm(session.conta)&&!confirm('A conta do QR é diferente da sessão. Importar mesmo assim?'))return;
-   if(data.lista&&session&&norm(data.lista)!==norm(session.lista)&&!confirm('O nome da lista no QR é diferente da sessão. Importar mesmo assim?'))return;
+   autoOpenSessionFromQr143({stage:/mont/i.test(data.etapa||'')?'MONTAGEM':'EMBALAGEM',conta:data.conta||session?.conta||'GERAL',lista:data.lista||session?.lista||'Lista',marketplace:data.marketplace||'BipaMix',ordersCount:Array.isArray(arr)?arr.length:0,unitsCount:Array.isArray(arr)?arr.length:0});
   }
   if(!Array.isArray(arr)||!arr.every(v=>typeof v==='string'||typeof v==='number'))throw Error('Esperados IDs de pedidos.');
   setExpected(arr);updateMasterStatus();
+  showScanVisual('ok','Lote carregado!',(session?.stage||'')+' · '+arr.length+' pedido(s) prontos para bipar.');
+  return 'workbench-ready';
  }catch(e){recordIssue131('QR Master inválido. '+e.message);alert('Não foi possível importar o QR mestre: '+e.message);updateMasterStatus()}
 }
 function renderDashboard(){

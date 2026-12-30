@@ -138,11 +138,23 @@
     scannerOpen = false;
   };
 
-  // Hook em completeOrder para trocar automaticamente para próxima etiqueta
+  // Hook em completeOrder para trocar automaticamente para próxima etiqueta e atualizar Central MM ao vivo
   if (typeof completeOrder === 'function') {
     const origCompleteOrder = completeOrder;
     window.completeOrder = function (...args) {
       const done = origCompleteOrder.apply(this, args);
+      if (done) {
+        try {
+          if (typeof readProduction135 === 'function' && typeof syncLiveTimer143 === 'function') {
+            const p = readProduction135().active;
+            if (p && typeof listRecords !== 'undefined') {
+              const ordersDone = listRecords.length;
+              const unitsDone = listRecords.reduce((s, r) => s + (r.items || []).reduce((n, i) => n + (i.qtd || 0), 0), 0);
+              syncLiveTimer143('update_live', p, { orders_count: ordersDone, units_count: unitsDone });
+            }
+          }
+        } catch (_) {}
+      }
       if (done && scannerOpen) {
         pushStatusToNative('ok', 'Pedido concluído! Bipe a próxima etiqueta');
         if (typeof native.phase === 'function') native.phase('order');
@@ -183,9 +195,17 @@
           feedbackMsg = 'Pedido finalizado! Próxima etiqueta';
         }
       } else if (mode === 'list' || mode === 'staff') {
-        void window.closeScan();
-        if (typeof importMaster === 'function') importMaster(code);
-        feedbackMsg = mode === 'staff' ? 'Crachá lido!' : 'Lista mestre importada!';
+        const res = typeof importMaster === 'function' ? importMaster(code) : '';
+        if (res === 'next-qr') {
+          next = 'list';
+          feedbackMsg = 'Crachá lido! Agora bipe o QR da Lista, Montagem ou Embalagem';
+        } else if (res === 'workbench-ready') {
+          next = 'order';
+          feedbackMsg = 'Lote carregado! Agora bipe a 1ª etiqueta do pedido';
+        } else {
+          void window.closeScan();
+          feedbackMsg = res === 'lista-started' ? 'Listagem iniciada na Central MM!' : 'QR lido com sucesso!';
+        }
       } else if (mode === 'ean-catalog') {
         void window.closeScan();
         const input = byId('catalogEAN');

@@ -37,8 +37,8 @@ android {
         applicationId = "com.multiplomix.bipamix"
         minSdk = 24
         targetSdk = 35
-        versionCode = 200
-        versionName = "2.0.0-V142"
+        versionCode = 210
+        versionName = "2.1.0-V143"
     }
 
     signingConfigs {

@@ -443,7 +443,7 @@ class MainActivity : AppCompatActivity() {
 
         webView.evaluateJavascript(script) { result ->
             val cleaned = result?.trim()?.removeSurrounding("\"") ?: ""
-            if (cleaned == "product" || cleaned == "order") {
+            if (cleaned == "product" || cleaned == "order" || cleaned == "list") {
                 currentMode = cleaned
                 updateModeLabel(cleaned)
                 lastScannedCode = ""
