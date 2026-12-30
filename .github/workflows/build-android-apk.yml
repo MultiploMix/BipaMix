@@ -1,0 +1,89 @@
+name: Build BipaMix Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'android-app/**'
+      - 'android-bridge.js'
+      - 'index.html'
+      - 'v140-pro.css'
+      - 'v140-qol.js'
+      - 'catalog-cloud.js'
+      - 'color-cloud.js'
+      - '.github/workflows/build-android-apk.yml'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Tag do GitHub Release (ex: v2.0.0)'
+        required: false
+        default: 'v2.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout BipaMix
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Preparar Keystore de assinatura
+        run: |
+          if [ -n "${{ secrets.BIPAMIX_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.BIPAMIX_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/bipamix-release.jks"
+          else
+            keytool -genkeypair -v \
+              -keystore "$RUNNER_TEMP/bipamix-release.jks" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias bipamix \
+              -storepass bipamix2026 -keypass bipamix2026 \
+              -dname "CN=BipaMix MultiploMix, OU=Expedicao, O=MultiploMix, L=SaoPaulo, ST=SP, C=BR"
+          fi
+
+      - name: Compilar APK Release (CameraX + Google ML Kit)
+        working-directory: android-app
+        env:
+          BIPAMIX_KEYSTORE_PATH: ${{ runner.temp }}/bipamix-release.jks
+          BIPAMIX_KEYSTORE_PASS: ${{ secrets.BIPAMIX_KEYSTORE_PASS || 'bipamix2026' }}
+          BIPAMIX_KEY_ALIAS: ${{ secrets.BIPAMIX_KEY_ALIAS || 'bipamix' }}
+          BIPAMIX_KEY_PASS: ${{ secrets.BIPAMIX_KEY_PASS || 'bipamix2026' }}
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Preparar APK final
+        run: |
+          mkdir -p dist-apk
+          cp android-app/app/build/outputs/apk/release/app-release.apk dist-apk/BipaMix-Android-v2.0.0-V142.apk
+          ls -lh dist-apk/BipaMix-Android-v2.0.0-V142.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BipaMix-Android-APK
+          path: dist-apk/BipaMix-Android-v2.0.0-V142.apk
+
+      - name: Publicar APK no GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.release_tag || 'v2.0.0' }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist-apk/BipaMix-Android-v2.0.0-V142.apk --clobber
+          else
+            gh release create "$TAG" dist-apk/BipaMix-Android-v2.0.0-V142.apk \
+              --title "BipaMix Android $TAG (CameraX + Google ML Kit)" \
+              --notes "Aplicativo Android nativo para Tablet e Celular com leitor CameraX + Google ML Kit integrado, Split-View para Tablet em paisagem, lanterna/zoom/foco por toque e BipaMix V142 sincronizado com Supabase Central MM."
+          fi

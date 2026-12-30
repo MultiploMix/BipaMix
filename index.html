@@ -4946,7 +4946,7 @@ renderListHistory();renderDashboard();
 // Pre-aquece o modulo WebAssembly sem interromper a primeira bipagem.
 try{const prepare=window.BarcodeDetectionAPI?.prepareZXingModule;if(typeof prepare==='function')Promise.resolve(prepare({overrides:{locateFile:(name,prefix)=>name.endsWith('.wasm')?new URL('./zxing_reader.wasm',location.href).href:prefix+name},fireImmediately:true})).catch(e=>console.warn('ZXing WASM indisponível, leitor padrão será usado',e))}catch(e){}
 updateMasterStatus();renderHistory();render();if(session){const saved=$('saveIndicator');if(saved)saved.textContent='● Sessão restaurada neste aparelho'}if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script><script defer src="./v140-qol.js"></script></body></html>
+</script><script defer src="./v140-qol.js"></script><script defer src="./android-bridge.js"></script></body></html>
 
 
 
